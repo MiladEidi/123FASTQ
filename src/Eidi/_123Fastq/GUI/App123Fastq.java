@@ -168,7 +168,7 @@ public class App123Fastq extends javax.swing.JFrame {
         documentationButton = navigationButton("Documentation", Glyph.BOOK,
                 () -> showPage(DOCUMENTATION, "Documentation", documentationButton));
         resources.add(documentationButton);
-        resources.add(navigationButton("Project website", Glyph.LINK, this::openWebsite));
+        resources.add(navigationButton("GitHub repository", Glyph.LINK, this::openWebsite));
         footer.add(resources, BorderLayout.NORTH);
         JLabel version = label("Version " + Statics.VERSION, 12, Font.PLAIN, NAV_MUTED);
         version.setBorder(BorderFactory.createEmptyBorder(0, 10, 0, 0));
@@ -310,10 +310,10 @@ public class App123Fastq extends javax.swing.JFrame {
 
     private void openWebsite() {
         try {
-            java.awt.Desktop.getDesktop().browse(java.net.URI.create("https://sourceforge.net/projects/project-123ngs/"));
+            java.awt.Desktop.getDesktop().browse(java.net.URI.create(Statics.PROJECT_URL));
         } catch (IOException | UnsupportedOperationException ex) {
-            JOptionPane.showMessageDialog(this, "The project is at sourceforge.net/projects/project-123ngs/.",
-                    "Project website", JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(this, Statics.PROJECT_URL, "GitHub repository",
+                    JOptionPane.INFORMATION_MESSAGE);
         }
     }
 

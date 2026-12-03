@@ -564,7 +564,7 @@ public class HTMLReportArchive {
         xhtml.writeAttribute("class", "footer");
         xhtml.writeCharacters("Produced by ");
         xhtml.writeStartElement("a");
-        xhtml.writeAttribute("href", "https://sourceforge.net/projects/project-123ngs/");
+        xhtml.writeAttribute("href", Statics.PROJECT_URL);
         xhtml.writeCharacters("123FASTQ");
         xhtml.writeEndElement();//a
         xhtml.writeCharacters("  (version " + Statics.VERSION + ")");

@@ -10,6 +10,7 @@ import javax.swing.UIManager;
 public class Statics {
 
     public static final String VERSION = "1.4";
+    public static final String PROJECT_URL = "https://github.com/MiladEidi/123FASTQ";
     public static final ImageIcon ERROR_ICON = new ImageIcon(ClassLoader.getSystemResource("Eidi/_123Fastq/QualityControlPackage/Resources/error.png"));
     public static final ImageIcon WARNING_ICON = new ImageIcon(ClassLoader.getSystemResource("Eidi/_123Fastq/QualityControlPackage/Resources/warning.png"));
     public static final ImageIcon OK_ICON = new ImageIcon(ClassLoader.getSystemResource("Eidi/_123Fastq/QualityControlPackage/Resources/tick.png"));

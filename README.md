@@ -2,7 +2,7 @@
 
 123Fastq is a Java desktop and command-line application for FASTQ quality control, format conversion, barcode splitting, read trimming, and single-cell RNA-seq counting.
 
-**Current version: 1.4** · [Changelog](CHANGELOG.md)
+**Current version: 1.4** · [GitHub repository](https://github.com/MiladEidi/123FASTQ) · [Changelog](CHANGELOG.md)
 
 ## What's new in 1.4
 
