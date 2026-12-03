@@ -133,15 +133,18 @@ public class App123Fastq extends javax.swing.JFrame {
         lblSingleCellRna = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         upperPanel = new javax.swing.JPanel();
+        lblAppVersion = new javax.swing.JLabel();
         lblCloseSign = new javax.swing.JLabel();
         lblMinSign = new javax.swing.JLabel();
         lblIUpside = new javax.swing.JLabel();
         starterPanel = new javax.swing.JPanel();
         lblWebSite = new javax.swing.JLabel();
+        lblLegacyVersionCover = new javax.swing.JLabel();
 
         lblStarterPic = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("123Fastq " + Statics.VERSION);
         setBackground(new java.awt.Color(46, 49, 49));
         setIconImage(new ImageIcon(ClassLoader.getSystemResource("Eidi/_123Fastq/GUI/Image/Logo.png")).getImage());
         setUndecorated(true);
@@ -446,6 +449,12 @@ public class App123Fastq extends javax.swing.JFrame {
         upperPanel.setBackground(new java.awt.Color(105, 105, 105));
         upperPanel.setLayout(null);
 
+        lblAppVersion.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblAppVersion.setForeground(new java.awt.Color(229, 229, 229));
+        lblAppVersion.setText(getTitle());
+        upperPanel.add(lblAppVersion);
+        lblAppVersion.setBounds(16, 0, 300, 40);
+
         lblCloseSign.setBackground(new java.awt.Color(204, 204, 204));
         lblCloseSign.setFont(new java.awt.Font("Dialog", 1, 18)); // NOI18N
         lblCloseSign.setForeground(new java.awt.Color(204, 204, 204));
@@ -506,6 +515,11 @@ public class App123Fastq extends javax.swing.JFrame {
         });
         starterPanel.add(lblWebSite);
         lblWebSite.setBounds(50, 100, 370, 64);
+
+        lblLegacyVersionCover.setBackground(new java.awt.Color(187, 187, 187));
+        lblLegacyVersionCover.setOpaque(true);
+        starterPanel.add(lblLegacyVersionCover);
+        lblLegacyVersionCover.setBounds(748, 0, 62, 38);
 
         lblStarterPic.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Eidi/_123Fastq/GUI/Image/123NGS.png"))); // NOI18N
         starterPanel.add(lblStarterPic);
@@ -1140,6 +1154,8 @@ public class App123Fastq extends javax.swing.JFrame {
     private javax.swing.JLabel lblCloseSign;
     private javax.swing.JLabel lblConvert;
     private javax.swing.JLabel lblConvertSAMtoFASTQ;
+    private javax.swing.JLabel lblAppVersion;
+    private javax.swing.JLabel lblLegacyVersionCover;
     private javax.swing.JLabel lblSingleCell;
     private javax.swing.JLabel lblSingleCellIcon;
     private javax.swing.JLabel lblSingleCellRna;

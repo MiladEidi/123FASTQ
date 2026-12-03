@@ -10,6 +10,7 @@ import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
+import java.util.jar.JarFile;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import java.util.zip.GZIPInputStream;
@@ -22,6 +23,12 @@ public final class CliSmokeTest {
         try {
             Files.copy(originalJar, directory.resolve("test.jar"));
             Launcher run = new Launcher(directory);
+            String version;
+            try (JarFile jar = new JarFile(originalJar.toFile())) {
+                version = jar.getManifest().getMainAttributes().getValue("Implementation-Version");
+            }
+            require(version != null && !version.isEmpty(), "Application version in the JAR manifest");
+            require(run.invoke(0, "--version").trim().equals("123Fastq " + version), "CLI version matches the JAR");
             require(run.invoke(0, "--help").contains("single-cell"), "Top-level help");
             require(run.invoke(0, "trim", "--help").contains("--orphans-r1"), "Command help");
             run.invoke(2, "trim", "--unknown");
@@ -65,7 +72,9 @@ public final class CliSmokeTest {
             run.invoke(0, "qc", "--input", "one.fq", "--input", "two.fq", "--compare", "--out-dir", "qc reports",
                     "--threads", "2", "--quiet");
             Path report = directory.resolve("qc reports/one_vs_two_123Fastq.html");
-            require(readText(report).contains("Basic Statistics"), "Headless HTML report");
+            String html = readText(report);
+            require(html.contains("Basic Statistics"), "Headless HTML report");
+            require(html.contains("(version " + version + ")"), "QC report version matches the JAR");
             try (ZipFile archive = new ZipFile(directory.resolve("qc reports/one_vs_two_123Fastq.zip").toFile())) {
                 require(archive.getEntry("one_vs_two_123Fastq/123Fastq_data.txt") != null, "Partner QC archive");
             }

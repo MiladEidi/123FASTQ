@@ -126,7 +126,7 @@ Each run gets its own `single-cell-*` folder inside the output directory:
 ```text
 single-cell-XXXX/
 ├── run.log                      progress and STAR output
-├── run-settings.txt             inputs, settings and STAR version
+├── run-settings.txt             inputs, settings, and 123Fastq and STAR versions
 ├── Summary.csv                  STARsolo quantification summary
 ├── STAR-Log.final.out           STAR mapping statistics
 └── counts/

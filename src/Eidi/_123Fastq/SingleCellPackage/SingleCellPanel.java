@@ -2,7 +2,9 @@ package Eidi._123Fastq.SingleCellPackage;
 
 import Eidi._123Fastq.GUI.App123Fastq;
 import Eidi._123Fastq.GUI.MyJPanel;
+import Eidi._123Fastq.GUI.Statics;
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.Component;
 import java.awt.Desktop;
 import java.awt.Dimension;
@@ -83,6 +85,10 @@ public final class SingleCellPanel extends MyJPanel {
         add(logScroll, BorderLayout.CENTER);
 
         JPanel actions = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
+        start.setFont(Statics.TrimUI_18);
+        start.setBackground(new Color(246, 36, 89));
+        start.setForeground(Color.WHITE);
+        start.setPreferredSize(new Dimension(230, 40));
         actions.add(start);
         actions.add(cancel);
         actions.add(open);

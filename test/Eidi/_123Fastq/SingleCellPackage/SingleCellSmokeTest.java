@@ -1,5 +1,6 @@
 package Eidi._123Fastq.SingleCellPackage;
 
+import Eidi._123Fastq.GUI.Statics;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -116,7 +117,8 @@ public final class SingleCellSmokeTest {
                 "Expected exon and intron UMIs, deduplication across pairs, and ambient barcode filtering. Got "
                         + result.umis + " and " + result.rawUmis);
         require(!Files.exists(result.directory.resolve("work")), "Clean up staged reads and index");
-        require(Files.isRegularFile(result.directory.resolve("run-settings.txt")), "Run settings");
+        List<String> settings = Files.readAllLines(result.directory.resolve("run-settings.txt"), StandardCharsets.UTF_8);
+        require(settings.contains("123Fastq version\t" + Statics.VERSION), "Application version in run settings");
         require(Files.isRegularFile(result.directory.resolve("Summary.csv")), "STARsolo report");
         try (BufferedReader matrix = SingleCellInputs.reader(result.filteredMatrix.resolve("matrix.mtx.gz"))) {
             List<String> rows = matrix.lines().collect(Collectors.toList());

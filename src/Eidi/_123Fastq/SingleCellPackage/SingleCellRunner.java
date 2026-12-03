@@ -1,5 +1,6 @@
 package Eidi._123Fastq.SingleCellPackage;
 
+import Eidi._123Fastq.GUI.Statics;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -366,6 +367,7 @@ public final class SingleCellRunner {
     private static void writeSettings(Path path, SingleCellRequest request, String version) throws IOException {
         StringBuilder settings = new StringBuilder()
                 .append("Started UTC\t").append(Instant.now()).append('\n')
+                .append("123Fastq version\t").append(Statics.VERSION).append('\n')
                 .append("STAR version\t").append(version).append('\n')
                 .append("Chemistry\t").append(request.chemistry).append('\n')
                 .append("Count feature\t").append(request.feature()).append('\n')
