@@ -6,6 +6,7 @@ import Eidi._123Fastq.GUI.MyJPanel;
 import Eidi._123Fastq.GUI.Statics;
 import Eidi._123Fastq.GUI.TabComponents;
 import Eidi._123Fastq.GUI.TaskQueue;
+import Eidi._123Fastq.GUI.WorkspaceStyle;
 import Eidi._123Fastq.QualityControlPackage.Modules.AdapterContent;
 import Eidi._123Fastq.QualityControlPackage.Modules.BasicStats;
 import Eidi._123Fastq.QualityControlPackage.Modules.IgnoresModule;
@@ -61,31 +62,27 @@ public class ResultsPanel extends MyJPanel {
     private JPanel Block3;
     private JPanel Block2;
     private JPanel Block4;
-    private JPanel UpPanel;
-    private JPanel starterPanel;
-    private JPanel bg;
     private JPanel currentPanel = null;
     private JPanel[] panels1;
     private JPanel[] panels2;
     private JComboBox moduleList1;
     private JComboBox moduleList2;
+    private JPanel comparisonMetrics;
     private JRadioButton first;
     private JRadioButton second;
     private MovableTabbedPane tabPane;
-    private Color BGprogress = Statics.UIcolor;
+    private final Color BGprogress = WorkspaceStyle.CANVAS;
     private Dimension X = new Dimension(650, 220);
     private Dimension Y = new Dimension(50, 35);
     private Dimension Z = new Dimension(450, 35);
     private final int qcThreadCount;
 
-    public ResultsPanel(SequenceFile sequenceFile, File file, TaskQueue MainQueue, boolean ShouldRun, MovableTabbedPane TabPane, JPanel StarterPanel, JPanel background, String FileName, int status, int qcThreadCount) {
+    public ResultsPanel(SequenceFile sequenceFile, File file, TaskQueue MainQueue, boolean ShouldRun, MovableTabbedPane TabPane, String FileName, int status, int qcThreadCount) {
         this.inputFile1 = file;
         this.sequenceFile1 = sequenceFile;
         this.shouldRun = ShouldRun;
         this.mainQueue = MainQueue;
         this.tabPane = TabPane;
-        this.starterPanel = StarterPanel;
-        this.bg = background;
         this.name1 = FileName;
         this.automaticStatus = status;
         this.qcThreadCount = normalizeThreadCount(qcThreadCount);
@@ -105,7 +102,7 @@ public class ResultsPanel extends MyJPanel {
         progBar1 = new JProgressBar();
         progBar1.setPreferredSize(Z);
         progBar1.setStringPainted(true);
-        progBar1.setFont(new java.awt.Font("Segoe UI", 1, 28));
+        progBar1.setFont(WorkspaceStyle.font(15, Font.BOLD));
         progBar1.setString("Waiting to start...");
         Block2.add(subBlock1, BorderLayout.WEST);
         Block2.add(progBar1, BorderLayout.CENTER);
@@ -120,7 +117,7 @@ public class ResultsPanel extends MyJPanel {
     }
 
     //comprative
-    public ResultsPanel(SequenceFile sequenceFile1, SequenceFile sequenceFile2, File file1, File file2, TaskQueue MainQueue, boolean ShouldRun, MovableTabbedPane TabPane, JPanel StarterPanel, JPanel background, String FileName1, String FileName2, int status, int qcThreadCount) {
+    public ResultsPanel(SequenceFile sequenceFile1, SequenceFile sequenceFile2, File file1, File file2, TaskQueue MainQueue, boolean ShouldRun, MovableTabbedPane TabPane, String FileName1, String FileName2, int status, int qcThreadCount) {
         this.inputFile1 = file1;
         this.inputFile2 = file2;
         this.sequenceFile1 = sequenceFile1;
@@ -128,8 +125,6 @@ public class ResultsPanel extends MyJPanel {
         this.shouldRun = ShouldRun;
         this.mainQueue = MainQueue;
         this.tabPane = TabPane;
-        this.starterPanel = StarterPanel;
-        this.bg = background;
         this.name1 = FileName1;
         this.name2 = FileName2;
         this.automaticStatus = status;
@@ -150,7 +145,7 @@ public class ResultsPanel extends MyJPanel {
         progBar1 = new JProgressBar();
         progBar1.setPreferredSize(Z);
         progBar1.setStringPainted(true);
-        progBar1.setFont(new java.awt.Font("Segoe UI", 1, 28));
+        progBar1.setFont(WorkspaceStyle.font(15, Font.BOLD));
         progBar1.setString("Waiting to start...");
         Block2.add(subBlock1, BorderLayout.WEST);
         Block2.add(progBar1, BorderLayout.CENTER);
@@ -167,7 +162,7 @@ public class ResultsPanel extends MyJPanel {
         progBar2 = new JProgressBar();
         progBar2.setPreferredSize(Z);
         progBar2.setStringPainted(true);
-        progBar2.setFont(new java.awt.Font("Segoe UI", 1, 28));
+        progBar2.setFont(WorkspaceStyle.font(15, Font.BOLD));
         progBar2.setString("Waiting to start...");
         Block3.add(subBlock3, BorderLayout.WEST);
         Block3.add(progBar2, BorderLayout.CENTER);
@@ -254,13 +249,11 @@ public class ResultsPanel extends MyJPanel {
             } else if (module.raisesWarning()) {
                 icon = Statics.WARNING_ICON;
             }
-            JLabel returnLabel = new JLabel(module.name(), icon, JLabel.LEFT);
+            JLabel returnLabel = WorkspaceStyle.label(module.name(), 13, Font.PLAIN, WorkspaceStyle.INK);
+            returnLabel.setIcon(icon);
             returnLabel.setOpaque(true);
-            if (isSelected) {
-                returnLabel.setBackground(Color.LIGHT_GRAY);
-            } else {
-                returnLabel.setBackground(Color.WHITE);
-            }
+            returnLabel.setBorder(BorderFactory.createEmptyBorder(3, 5, 3, 5));
+            returnLabel.setBackground(isSelected ? WorkspaceStyle.ACCENT_SOFT : WorkspaceStyle.SURFACE);
             return returnLabel;
         }
     }
@@ -274,16 +267,14 @@ public class ResultsPanel extends MyJPanel {
     }
 
     public void analysisComplete(SequenceFile file, QCModule[] rawModules) {
-        JLabel lblQCResults = new JLabel("Results:");
+        JLabel lblQCResults = WorkspaceStyle.label("Metric", 14, Font.BOLD, WorkspaceStyle.INK);
         JButton saveReport = new JButton("Save Report");
         JButton trimRecoms = new JButton("Single-End Trim");
-        lblQCResults.setFont(new java.awt.Font("Segoe UI", 1, 22));
-        lblQCResults.setForeground(new Color(194, 49, 38));
-        saveReport.setFont(new java.awt.Font("Segoe UI", 1, 14));
+        WorkspaceStyle.button(saveReport, true);
         saveReport.addActionListener((ActionEvent e) -> {
             saveReport();
         });
-        trimRecoms.setFont(new java.awt.Font("Segoe UI", 1, 14));
+        WorkspaceStyle.button(trimRecoms, false);
         trimRecoms.addActionListener((ActionEvent e) -> {
             Single_End_Automatic_Trim(e);
         });
@@ -298,7 +289,6 @@ public class ResultsPanel extends MyJPanel {
         saveReport.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke(KeyEvent.VK_S, KeyEvent.CTRL_DOWN_MASK), key);
         saveReport.getActionMap().put(key, ctrlS);
         saveReport.setToolTipText("Ctrl+S");
-        JPanel UpPanel = new JPanel(new FlowLayout(FlowLayout.LEADING));
         Vector<QCModule> modulesToDisplay = new Vector<>();
         for (int m = 0; m < rawModules.length; m++) {
             if (!rawModules[m].ignoreInReport()) {
@@ -320,39 +310,37 @@ public class ResultsPanel extends MyJPanel {
         remove(Block2);
         remove(Block3);
         setLayout(new BorderLayout());
-        UpPanel.add(lblQCResults);
-        UpPanel.add(moduleList1);
-        UpPanel.add(saveReport);
-        if (automaticStatus != 1) {
-            UpPanel.add(trimRecoms);
-        }
-        add(UpPanel, BorderLayout.NORTH);
+        lblQCResults.setLabelFor(moduleList1);
+        JPanel metric = new JPanel(new BorderLayout(8, 0));
+        metric.setOpaque(false);
+        metric.add(lblQCResults, BorderLayout.WEST);
+        metric.add(moduleList1, BorderLayout.CENTER);
+        add(resultsToolbar(metric, saveReport, trimRecoms), BorderLayout.NORTH);
         currentPanel = panels1[0];
         add(currentPanel, BorderLayout.CENTER);
         validate();
     }
 
     public void analysisComplete_Comparative(SequenceFile file, SequenceFile file2, QCModule[] rawModules1, QCModule[] rawModules2) {
-        JLabel lblQCResults = new JLabel("Results:");
+        JLabel lblQCResults = WorkspaceStyle.label("Metric", 14, Font.BOLD, WorkspaceStyle.INK);
         first = new JRadioButton("First File", true);
         second = new JRadioButton("Second File", false);
-        JPanel filesPanel = new JPanel(new BorderLayout());
+        JPanel filesPanel = new JPanel(new FlowLayout(FlowLayout.LEADING, 4, 0));
+        filesPanel.setOpaque(false);
         first.setFont(new java.awt.Font("Segoe UI", 1, 12));
         second.setFont(new java.awt.Font("Segoe UI", 1, 12));
         ButtonGroup rdioGroup = new ButtonGroup();
         rdioGroup.add(first);
         rdioGroup.add(second);
-        filesPanel.add(first, BorderLayout.NORTH);
-        filesPanel.add(second, BorderLayout.SOUTH);
+        filesPanel.add(first);
+        filesPanel.add(second);
         JButton saveReport = new JButton("Save Report");
         JButton trimRecoms = new JButton("Paired-End Trim");
-        lblQCResults.setFont(new java.awt.Font("Segoe UI", 1, 22));
-        lblQCResults.setForeground(new Color(194, 49, 38));
-        saveReport.setFont(new java.awt.Font("Segoe UI", 1, 14));
+        WorkspaceStyle.button(saveReport, true);
         saveReport.addActionListener((ActionEvent e) -> {
             saveReport_Comprative();
         });
-        trimRecoms.setFont(new java.awt.Font("Segoe UI", 1, 14));
+        WorkspaceStyle.button(trimRecoms, false);
         trimRecoms.addActionListener((ActionEvent e) -> {
             Paired_End_Automatic_Trim(e);
         });
@@ -366,7 +354,6 @@ public class ResultsPanel extends MyJPanel {
         saveReport.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke(KeyEvent.VK_S, KeyEvent.CTRL_DOWN_MASK), key);
         saveReport.getActionMap().put(key, ctrlS);
         saveReport.setToolTipText("Ctrl+S");
-        UpPanel = new JPanel(new FlowLayout(FlowLayout.LEADING));
         Vector<QCModule> modulesToDisplay1 = new Vector<>();
         Vector<QCModule> modulesToDisplay2 = new Vector<>();
         for (int m = 0; m < rawModules1.length; m++) {
@@ -419,24 +406,42 @@ public class ResultsPanel extends MyJPanel {
         repaint();
         revalidate();
         setLayout(new BorderLayout());
-        UpPanel.add(lblQCResults);
-        UpPanel.add(moduleList1);
-        UpPanel.add(moduleList2);
-        UpPanel.add(filesPanel);
+        comparisonMetrics = new JPanel(new CardLayout());
+        comparisonMetrics.setOpaque(false);
+        comparisonMetrics.add(moduleList1, "first");
+        comparisonMetrics.add(moduleList2, "second");
+        lblQCResults.setLabelFor(moduleList1);
         firstRadioItemStateChanged();
-        UpPanel.add(saveReport);
-        if (automaticStatus != 1) {
-            UpPanel.add(trimRecoms);
-        }
-        add(UpPanel, BorderLayout.NORTH);
+        JPanel selectors = new JPanel(new BorderLayout(9, 0));
+        selectors.setOpaque(false);
+        selectors.add(filesPanel, BorderLayout.WEST);
+        JPanel metric = new JPanel(new BorderLayout(8, 0));
+        metric.setOpaque(false);
+        metric.add(lblQCResults, BorderLayout.WEST);
+        metric.add(comparisonMetrics, BorderLayout.CENTER);
+        selectors.add(metric, BorderLayout.CENTER);
+        add(resultsToolbar(selectors, saveReport, trimRecoms), BorderLayout.NORTH);
         add(currentPanel, BorderLayout.CENTER);
         validate();
     }
 
+    private JPanel resultsToolbar(JPanel selectors, JButton saveReport, JButton trim) {
+        JPanel toolbar = new JPanel(new BorderLayout(8, 0));
+        WorkspaceStyle.card(toolbar, 9);
+        toolbar.add(selectors, BorderLayout.CENTER);
+        JPanel actions = new JPanel(new FlowLayout(FlowLayout.TRAILING, 7, 0));
+        actions.setOpaque(false);
+        if (automaticStatus != 1) {
+            actions.add(trim);
+        }
+        actions.add(saveReport);
+        toolbar.add(actions, BorderLayout.EAST);
+        return toolbar;
+    }
+
     private void firstRadioItemStateChanged() {
         if (first.isSelected()) {
-            moduleList2.setVisible(false);
-            moduleList1.setVisible(true);
+            ((CardLayout) comparisonMetrics.getLayout()).show(comparisonMetrics, "first");
             moduleList1.setSelectedIndex(latestIndex);
             remove(currentPanel);
             currentPanel = panels1[latestIndex];
@@ -448,8 +453,7 @@ public class ResultsPanel extends MyJPanel {
 
     private void secondRadioItemStateChanged() {
         if (second.isSelected()) {
-            moduleList1.setVisible(false);
-            moduleList2.setVisible(true);
+            ((CardLayout) comparisonMetrics.getLayout()).show(comparisonMetrics, "second");
             moduleList2.setSelectedIndex(latestIndex);
             remove(currentPanel);
             currentPanel = panels2[latestIndex];
@@ -710,7 +714,7 @@ public class ResultsPanel extends MyJPanel {
         JOptionPane.showMessageDialog(null, "Trim tab parameters will complete with 123FASTQ recommendations.\nChange them if you want.");
         ClickedTrim++;
         boolean shouldRunAutoTrim = true;
-        TrimPanel trimTab = new TrimPanel(mainQueue, shouldRunAutoTrim, tabPane, starterPanel, bg);
+        TrimPanel trimTab = new TrimPanel(mainQueue, shouldRunAutoTrim, tabPane);
 
         //Fetching QC modules
         SequenceLengthDistribution SLD = new SequenceLengthDistribution();
@@ -831,14 +835,11 @@ public class ResultsPanel extends MyJPanel {
         } else {
             trimTab.setTxtSaveTo(inputFile1.getParent() + Statics.SysFileSeprator + fileNameWithOutExt + "_Trimmed.fastq");
         }
-        JScrollPane scrollFrame = new JScrollPane(trimTab);
-        trimTab.setAutoscrolls(true);
-        scrollFrame.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
-        scrollFrame.setPreferredSize(new Dimension(810, 650));
+        JScrollPane scrollFrame = trimTab.createScrollPane();
         tabPane.addTab("Trim Tab " + ClickedTrim, scrollFrame);
         int index = tabPane.indexOfTab("Trim Tab " + ClickedTrim);
         tabPane.setSelectedIndex(index);
-        tabPane.setTabComponentAt(index, new TabComponents(tabPane, starterPanel, trimTab, mainQueue, bg));
+        tabPane.setTabComponentAt(index, new TabComponents(tabPane, trimTab, mainQueue));
     }
 
     public void Paired_End_Automatic_Trim(java.awt.event.ActionEvent evt) {
@@ -865,7 +866,7 @@ public class ResultsPanel extends MyJPanel {
         JOptionPane.showMessageDialog(null, "Trim tab parameters will complete with 123FASTQ recommendations.\nChange them if you want.");
         ClickedTrim++;
         boolean shouldRunAutoTrim = true;
-        TrimPanel trimTab = new TrimPanel(mainQueue, shouldRunAutoTrim, tabPane, starterPanel, bg);
+        TrimPanel trimTab = new TrimPanel(mainQueue, shouldRunAutoTrim, tabPane);
 
         //Fetching QC modules
         SequenceLengthDistribution SLD1 = new SequenceLengthDistribution();
@@ -1046,13 +1047,10 @@ public class ResultsPanel extends MyJPanel {
         //finalization parameters setting
         trimTab.setCore(evt);
         trimTab.setTxtSaveTo(inputFile1.getParent());
-        JScrollPane scrollFrame = new JScrollPane(trimTab);
-        trimTab.setAutoscrolls(true);
-        scrollFrame.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
-        scrollFrame.setPreferredSize(new Dimension(810, 650));
+        JScrollPane scrollFrame = trimTab.createScrollPane();
         tabPane.addTab("Trim Tab " + ClickedTrim, scrollFrame);
         int index = tabPane.indexOfTab("Trim Tab " + ClickedTrim);
         tabPane.setSelectedIndex(index);
-        tabPane.setTabComponentAt(index, new TabComponents(tabPane, starterPanel, trimTab, mainQueue, bg));
+        tabPane.setTabComponentAt(index, new TabComponents(tabPane, trimTab, mainQueue));
     }
 }

@@ -21,12 +21,17 @@ src/Eidi/_123Fastq/ConvertorsPackage/SamToFastq/SAMToFastqPanel.java
 src/Eidi/_123Fastq/ConvertorsPackage/SamToFastq/SAMToFASTQTerminal.java
 src/Eidi/_123Fastq/FastqToUnalignedBam/FastqToUnalignedBamTerminal.java
 src/Eidi/_123Fastq/GUI/App123Fastq.java
+src/Eidi/_123Fastq/GUI/ConversionForm.java
+src/Eidi/_123Fastq/GUI/DocumentationPanel.java
 src/Eidi/_123Fastq/GUI/ErrorPanel.java
 src/Eidi/_123Fastq/GUI/MovableTabbedPane.java
 src/Eidi/_123Fastq/GUI/MyJPanel.java
 src/Eidi/_123Fastq/GUI/Statics.java
 src/Eidi/_123Fastq/GUI/TabComponents.java
 src/Eidi/_123Fastq/GUI/TaskQueue.java
+src/Eidi/_123Fastq/GUI/WorkspaceHome.java
+src/Eidi/_123Fastq/GUI/WorkspaceStyle.java
+src/Eidi/_123Fastq/GUI/WorkspaceTabs.java
 src/Eidi/_123Fastq/QualityControlPackage/Config.java
 src/Eidi/_123Fastq/QualityControlPackage/FileFilters/BAMFileFilter.java
 src/Eidi/_123Fastq/QualityControlPackage/FileFilters/CasavaFastQFileFilter.java

@@ -1,0 +1,15 @@
+<html><body>
+<h1>Single-file QC</h1>
+<p>Inspect a sequencing file before processing, or check a FASTQ again after trimming.</p>
+
+<h2>Start an analysis</h2>
+<ol>
+  <li>Select <b>Single-file QC</b> and choose your input. Supported formats include FASTQ (plain, gzip, or bzip2), SAM/BAM, and supported legacy single-read FAST5 files with embedded basecalls.</li>
+  <li>If you select multiple files, choose <b>Yes</b> to combine them into one report or <b>No</b> to analyze each file in its own tab. Combine files when they represent chunks of the same sample.</li>
+  <li>Confirm the <b>QC threads</b> count to start the analysis. Keep the suggested count or lower it to leave CPU capacity for other work.</li>
+</ol>
+
+<h2>Read and save results</h2>
+<p>Use <b>Metric</b> to switch between Basic Statistics, per-base and per-read quality, GC content, read length, duplication, adapters, and other available checks. Use Basic Statistics to confirm the read count and detected quality encoding. Inspect warning and failure flags in the context of your library and sequencing protocol.</p>
+<p>Choose <b>Save Report</b> to write an HTML report and a ZIP archive with the report data. For an eligible FASTQ, <b>Single-End Trim</b> opens a trimming tab with suggested settings. Review those settings before starting.</p>
+</body></html>

@@ -14,6 +14,7 @@
 
 ## Documentation
 
+- **Desktop user manual** — select **Documentation** in the sidebar for the workspace guide, step-by-step instructions for every desktop workflow, and a command-line overview. The manual is available offline.
 - [Single-cell RNA-seq guide](docs/single-cell-rna-seq.md): inputs, bundled STAR, desktop and CLI runs, results, settings, and troubleshooting
 - [Command-line reference](docs/command-line.md): every command and option, output format, and exit codes
 - [Changelog](CHANGELOG.md)

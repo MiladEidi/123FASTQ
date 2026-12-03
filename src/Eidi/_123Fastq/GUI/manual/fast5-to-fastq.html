@@ -1,0 +1,14 @@
+<html><body>
+<h1>FAST5 to FASTQ</h1>
+<p>Extract existing basecalls from legacy single-read Oxford Nanopore FAST5 files. Raw signal needs a separate basecalling step before it can be used as FASTQ.</p>
+
+<h2>Extract reads</h2>
+<ol>
+  <li>In <b>Input FAST5 files</b>, select <b>Browse</b> and choose one or more <code>.fast5</code> files.</li>
+  <li>Choose an <b>Output FASTQ</b> path. Reads from all selected files are written to this one output.</li>
+  <li>Select <b>Convert to FASTQ</b> and check the completion status before using the output. Use <b>Stop</b> to cancel an active conversion.</li>
+</ol>
+
+<h2>If extraction fails</h2>
+<p>Check that the inputs are readable single-read FAST5 files with embedded sequence and quality data, and that your platform can load the bundled HDF5 library. For completed outputs, Single-file QC can verify the read count and quality encoding.</p>
+</body></html>

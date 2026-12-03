@@ -1,0 +1,21 @@
+<html><body>
+<h1>Command line</h1>
+<p>In a terminal, replace <code>123Fastq.jar</code> with the path to your JAR. Use <code>java -jar 123Fastq.jar --help</code> to list commands, or add a command name before <code>--help</code> to see its required inputs, options, and examples.</p>
+<p>For example, to run quality control on <code>reads.fq.gz</code> and save reports in the <code>qc</code> directory, enter <code>java -jar 123Fastq.jar qc --input reads.fq.gz --out-dir qc</code>.</p>
+
+<h2>Available commands</h2>
+<ul>
+  <li><code>gui</code> opens the desktop application.</li>
+  <li><code>qc</code> takes <code>--input</code> and <code>--out-dir</code> and writes HTML and ZIP reports. Use <code>--compare</code> with exactly two inputs for one comparative report.</li>
+  <li><code>trim</code> takes <code>--input</code> and <code>--output</code> for single-end reads, or <code>--r1</code>, <code>--r2</code>, <code>--out-r1</code>, and <code>--out-r2</code> for paired reads. Supply an <code>--adapter-file</code> or repeat <code>--step</code> in the order you want operations applied.</li>
+  <li><code>sam-to-fastq</code> and <code>fast5-to-fastq</code> take <code>--input</code> and <code>--output</code>. Repeat <code>--input</code> to extract from multiple single-read FAST5 files.</li>
+  <li><code>single-cell</code> takes <code>--r1</code>, <code>--r2</code>, <code>--fasta</code>, <code>--gtf</code>, <code>--whitelist</code>, and <code>--out-dir</code>. Repeat the paired FASTQ options in matching lane order.</li>
+</ul>
+
+<h2>Split reads by sample barcode</h2>
+<p>Run <code>split-barcodes</code> with <code>--input</code>, <code>--barcodes</code>, and <code>--out-dir</code>. The barcode sheet is tab-delimited, with a sample name and an equal-length A/C/G/T barcode on each line. Use <code>--end</code> to select 5′ or 3′, <code>--max-mismatches</code> to allow substitutions, and <code>--clip</code> to remove matched barcodes from output reads.</p>
+<p>The output includes one FASTQ per sample, an <code>Undetermined.fastq</code> for unmatched or ambiguous reads and reads too short to clip, and <code>barcode-summary.tsv</code> for assignment counts. Use <code>--gzip</code> for compressed FASTQs.</p>
+
+<h2>Use in scripts</h2>
+<p>Successful commands print tab-separated output keys and paths or counts to standard output. Progress and errors go to standard error. Use <code>--quiet</code> to suppress progress. Exit codes are 0 for success, 1 for processing or I/O errors, 2 for invalid usage, and 130 for interruption.</p>
+</body></html>

@@ -2,13 +2,13 @@ package Eidi._123Fastq.SingleCellPackage;
 
 import Eidi._123Fastq.GUI.App123Fastq;
 import Eidi._123Fastq.GUI.MyJPanel;
-import Eidi._123Fastq.GUI.Statics;
+import static Eidi._123Fastq.GUI.WorkspaceStyle.*;
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.Component;
 import java.awt.Desktop;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
+import java.awt.Font;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
@@ -69,26 +69,40 @@ public final class SingleCellPanel extends MyJPanel {
     private Runnable afterRun;
 
     public SingleCellPanel() {
-        setLayout(new BorderLayout(8, 8));
-        setBorder(BorderFactory.createEmptyBorder(10, 12, 10, 12));
-        JPanel form = new JPanel(new BorderLayout(0, 6));
+        setLayout(new BorderLayout());
+        setBackground(CANVAS);
+        JPanel form = new JPanel(new BorderLayout(0, 10));
+        form.setOpaque(false);
+        form.setBorder(BorderFactory.createEmptyBorder(15, 23, 14, 23));
         form.add(buildReads(), BorderLayout.NORTH);
         form.add(buildSettings(), BorderLayout.CENTER);
-        add(form, BorderLayout.NORTH);
 
         log.setEditable(false);
+        log.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 12));
         log.setLineWrap(true);
         log.setWrapStyleWord(true);
+        log.setBorder(BorderFactory.createEmptyBorder(4, 8, 4, 8));
         log.getAccessibleContext().setAccessibleName("Single-cell analysis log");
-        JScrollPane logScroll = new JScrollPane(log);
-        logScroll.setBorder(BorderFactory.createTitledBorder("Run log"));
-        add(logScroll, BorderLayout.CENTER);
+        JPanel runLog = new JPanel(new BorderLayout(0, 7));
+        card(runLog, 10);
+        runLog.add(label("Run log", 15, Font.BOLD, INK), BorderLayout.NORTH);
+        JScrollPane logScroll = scroll(log);
+        logScroll.setBorder(BorderFactory.createLineBorder(LINE));
+        logScroll.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
+        logScroll.setPreferredSize(new Dimension(0, 73));
+        runLog.add(logScroll, BorderLayout.CENTER);
+        form.add(runLog, BorderLayout.SOUTH);
+        add(scroll(form), BorderLayout.CENTER);
 
-        JPanel actions = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
-        start.setFont(Statics.TrimUI_18);
-        start.setBackground(new Color(246, 36, 89));
-        start.setForeground(Color.WHITE);
-        start.setPreferredSize(new Dimension(230, 40));
+        JPanel footer = new JPanel(new BorderLayout());
+        footer.setBackground(SURFACE);
+        footer.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createMatteBorder(1, 0, 0, 0, LINE),
+                BorderFactory.createEmptyBorder(8, 23, 8, 23)));
+        JPanel actions = new JPanel(new FlowLayout(FlowLayout.LEFT, 7, 0));
+        actions.setOpaque(false);
+        button(start, true);
+        button(cancel, false);
+        button(open, false);
         actions.add(start);
         actions.add(cancel);
         actions.add(open);
@@ -99,25 +113,40 @@ public final class SingleCellPanel extends MyJPanel {
         open.setEnabled(false);
         progress.setPreferredSize(new Dimension(76, 12));
         progress.setVisible(false);
-        actions.add(progress);
-        actions.add(status);
-        add(actions, BorderLayout.SOUTH);
+        JPanel state = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 7));
+        state.setOpaque(false);
+        status.setForeground(MUTED);
+        status.setFont(font(13, Font.BOLD));
+        state.add(progress);
+        state.add(status);
+        footer.add(actions, BorderLayout.WEST);
+        footer.add(state, BorderLayout.EAST);
+        add(footer, BorderLayout.SOUTH);
         chemistry.setSelectedItem(SingleCellRequest.Chemistry.THREE_PRIME_V3);
     }
 
     private JPanel buildReads() {
-        JPanel panel = new JPanel(new BorderLayout(6, 4));
-        panel.setBorder(BorderFactory.createTitledBorder("Paired FASTQs for one 10x 3′ library"));
+        JPanel panel = new JPanel(new BorderLayout(0, 7));
+        card(panel, 10);
+        panel.add(label("Paired FASTQs for one 10x 3′ library", 15, Font.BOLD, INK), BorderLayout.NORTH);
         table.setSelectionMode(ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
         table.getAccessibleContext().setAccessibleName("Paired FASTQ files");
         table.getTableHeader().setReorderingAllowed(false);
-        table.setRowHeight(21);
-        JScrollPane scroll = new JScrollPane(table);
-        scroll.setPreferredSize(new Dimension(710, 86));
+        table.setRowHeight(23);
+        table.setShowVerticalLines(false);
+        table.setGridColor(LINE);
+        table.setBackground(SURFACE);
+        table.setFillsViewportHeight(true);
+        JScrollPane scroll = scroll(table);
+        scroll.setBorder(BorderFactory.createLineBorder(LINE));
+        scroll.setPreferredSize(new Dimension(440, 66));
         panel.add(scroll, BorderLayout.CENTER);
 
-        JPanel buttons = new JPanel(new FlowLayout(FlowLayout.LEFT, 5, 0));
+        JPanel buttons = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
+        buttons.setOpaque(false);
         JButton addPair = new JButton("Add FASTQ pair");
+        button(addPair, false);
+        button(removePair, false);
         addPair.addActionListener(event -> addReadPair());
         addPair.setToolTipText("Add the raw R1 and R2 FASTQs from one lane or sequencing chunk.");
         removePair.addActionListener(event -> {
@@ -132,10 +161,13 @@ public final class SingleCellPanel extends MyJPanel {
         table.getSelectionModel().addListSelectionListener(event ->
                 removePair.setEnabled(!isRunning() && table.getSelectedRowCount() > 0));
         buttons.add(addPair);
+        buttons.add(javax.swing.Box.createHorizontalStrut(7));
         buttons.add(removePair);
         JButton guide = new JButton("Input and output guide");
+        button(guide, false);
         guide.addActionListener(event -> showGuide());
         JPanel readActions = new JPanel(new BorderLayout());
+        readActions.setOpaque(false);
         readActions.add(buttons, BorderLayout.WEST);
         readActions.add(guide, BorderLayout.EAST);
         panel.add(readActions, BorderLayout.SOUTH);
@@ -145,7 +177,12 @@ public final class SingleCellPanel extends MyJPanel {
     }
 
     private JPanel buildSettings() {
+        JPanel section = new JPanel(new BorderLayout(0, 6));
+        card(section, 10);
+        section.add(label("Reference and run settings", 15, Font.BOLD, INK), BorderLayout.NORTH);
         JPanel panel = new JPanel(new GridBagLayout());
+        panel.setOpaque(false);
+        section.add(panel, BorderLayout.CENTER);
         pathRow(panel, 0, "Genome FASTA", fasta, false, "Select genome FASTA",
                 "Genomic reference sequences for the organism. Use the same reference release as the GTF.");
         pathRow(panel, 1, "Annotation GTF", gtf, false, "Select annotation GTF",
@@ -165,7 +202,10 @@ public final class SingleCellPanel extends MyJPanel {
         JLabel chemistryLabel = new JLabel("Chemistry");
         chemistryLabel.setLabelFor(chemistry);
         panel.add(chemistryLabel, label);
-        JPanel assay = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
+        JPanel assay = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
+        assay.setOpaque(false);
+        includeIntrons.setOpaque(false);
+        chemistry.setPreferredSize(new Dimension(280, chemistry.getPreferredSize().height));
         chemistry.setToolTipText("Use the chemistry recorded for the library in your sequencing or prep records.");
         includeIntrons.setToolTipText("Count exonic and intronic reads. Clear this option for exon-only counts.");
         assay.add(chemistry);
@@ -175,7 +215,8 @@ public final class SingleCellPanel extends MyJPanel {
         options.anchor = GridBagConstraints.WEST;
         panel.add(assay, options);
 
-        JPanel resources = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
+        JPanel resources = new JPanel(new FlowLayout(FlowLayout.LEFT, 7, 0));
+        resources.setOpaque(false);
         addOption(resources, "Expected cells", expectedCells,
                 "Enter the approximate number of cells recovered. The estimate guides cell calling.");
         addOption(resources, "Threads", threads, "CPU threads for STAR.");
@@ -185,7 +226,7 @@ public final class SingleCellPanel extends MyJPanel {
         panel.add(resources, resourcesRow);
         inputs.add(chemistry);
         inputs.add(includeIntrons);
-        return panel;
+        return section;
     }
 
     private void pathRow(JPanel panel, int row, String name, JTextField field, boolean directory, String title,
@@ -201,6 +242,8 @@ public final class SingleCellPanel extends MyJPanel {
         field.getAccessibleContext().setAccessibleDescription(help);
         panel.add(field, entry);
         JButton browse = new JButton("Browse");
+        button(browse, false);
+        browse.setBorder(BorderFactory.createEmptyBorder(5, 12, 5, 12));
         browse.setToolTipText(help);
         browse.getAccessibleContext().setAccessibleName(title);
         browse.addActionListener(event -> {

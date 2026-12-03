@@ -1,0 +1,15 @@
+<html><body>
+<h1>Comparative QC</h1>
+<p>Compare the same quality metrics across two files or groups of files. For paired-end data, select the forward reads first and the reverse reads second.</p>
+
+<h2>Start a comparison</h2>
+<ol>
+  <li>Select <b>Comparative QC</b> and use <b>Select First File</b> and <b>Select Second File</b> to choose the two inputs. The workflow accepts the same file types as Single-file QC.</li>
+  <li>For each side with multiple selections, choose <b>Yes</b> to assemble them into one group. Choosing <b>No</b> uses the first selected file for that side.</li>
+  <li>Confirm the <b>QC threads</b> count and wait for both inputs to finish.</li>
+</ol>
+
+<h2>Compare and export</h2>
+<p>Choose a <b>Metric</b> and switch between <b>First File</b> and <b>Second File</b> to inspect both sets of results. Start with read counts, then check for differences in quality, length, or adapter content.</p>
+<p><b>Save Report</b> writes a combined HTML report and ZIP archive. For two eligible FASTQ mates selected individually, <b>Paired-End Trim</b> opens suggested trimming settings. Confirm the inputs are synchronized mates before using that action.</p>
+</body></html>

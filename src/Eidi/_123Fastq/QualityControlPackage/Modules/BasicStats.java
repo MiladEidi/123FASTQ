@@ -1,14 +1,16 @@
 package Eidi._123Fastq.QualityControlPackage.Modules;
 
+import Eidi._123Fastq.GUI.WorkspaceStyle;
 import Eidi._123Fastq.QualityControlPackage.Report.HTMLReportArchive;
 import Eidi._123Fastq.QualityControlPackage.Sequence.QualityEncoding.PhredEncoding;
 import Eidi._123Fastq.QualityControlPackage.Sequence.Sequence;
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.Component;
+import java.awt.Font;
 import java.io.IOException;
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
+import javax.swing.BorderFactory;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
@@ -78,17 +80,20 @@ public class BasicStats extends AbstractQCModule implements MergeableQCModule {
     }
 
     public JPanel getResultsPanel() {
-        JPanel returnPanel = new JPanel();
-        returnPanel.setLayout(new BorderLayout());
-        JLabel Title = new JLabel("Basic statistics", JLabel.CENTER);
-        Title.setFont(new java.awt.Font("Segoe UI", 1, 20));
-        Title.setForeground(new Color(30, 26, 52));
-        returnPanel.add(Title, BorderLayout.NORTH);
+        JPanel returnPanel = new JPanel(new BorderLayout(0, 10));
+        WorkspaceStyle.card(returnPanel, 16);
+        JLabel title = WorkspaceStyle.label("Basic statistics", 19, Font.BOLD, WorkspaceStyle.INK);
+        returnPanel.add(title, BorderLayout.NORTH);
         TableModel model = new ResultsTable();
         modelTable = new JTable(model);
-        modelTable.setFont(new java.awt.Font("Segoe UI", 1, 18));
+        modelTable.setFont(WorkspaceStyle.font(14, Font.PLAIN));
+        modelTable.setRowMargin(5);
+        modelTable.setGridColor(WorkspaceStyle.LINE);
+        modelTable.setFillsViewportHeight(true);
         updateRowHeights();
-        returnPanel.add(new JScrollPane(modelTable), BorderLayout.CENTER);
+        JScrollPane table = WorkspaceStyle.scroll(modelTable);
+        table.setBorder(BorderFactory.createLineBorder(WorkspaceStyle.LINE));
+        returnPanel.add(table, BorderLayout.CENTER);
         return returnPanel;
     }
 

@@ -7,12 +7,16 @@ import Eidi._123Fastq.GUI.MyJPanel;
 import Eidi._123Fastq.GUI.Statics;
 import Eidi._123Fastq.GUI.TabComponents;
 import Eidi._123Fastq.GUI.TaskQueue;
+import Eidi._123Fastq.GUI.WorkspaceStyle;
 import Eidi._123Fastq.QualityControlPackage.Results.ResultsPanel;
 import Eidi._123Fastq.QualityControlPackage.Results.QcRunner;
 import Eidi._123Fastq.QualityControlPackage.Sequence.SequenceFactory;
 import Eidi._123Fastq.QualityControlPackage.Sequence.SequenceFile;
 import Eidi._123Fastq.QualityControlPackage.Sequence.SequenceFormatException;
-import java.awt.Container;
+import java.awt.Dimension;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Insets;
 import java.awt.Toolkit;
 import java.awt.datatransfer.Clipboard;
 import java.awt.datatransfer.DataFlavor;
@@ -29,6 +33,7 @@ import java.util.regex.Pattern;
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
 import javax.swing.SpinnerNumberModel;
 import javax.swing.SwingUtilities;
 import javax.swing.border.BevelBorder;
@@ -39,21 +44,19 @@ import javax.swing.text.DefaultCaret;
 public class TrimPanel extends MyJPanel {
 
     private static final int MIN_TRIM_THREADS = 1;
+    private static final int FORM_WIDTH = 810;
+    private static final int ADAPTER_COLLAPSED_HEIGHT = 53;
 
     private TaskQueue mainQueue;
     private boolean shouldRun;
     private boolean endOptionsFlag;
     private Thread trimPanelThread = new Thread();
     private MovableTabbedPane tabPane;
-    private JPanel starterPanel;
-    private JPanel bg;
 
-    public TrimPanel(TaskQueue MainQueue, boolean ShouldRun, MovableTabbedPane TabPane, JPanel StarterPanel, JPanel background) {
+    public TrimPanel(TaskQueue MainQueue, boolean ShouldRun, MovableTabbedPane TabPane) {
         this.mainQueue = MainQueue;
         this.shouldRun = ShouldRun;
         this.tabPane = TabPane;
-        this.starterPanel = StarterPanel;
-        this.bg = background;
         initComponents();
     }
 
@@ -65,8 +68,16 @@ public class TrimPanel extends MyJPanel {
         return trimPanelThread;
     }
 
+    public JScrollPane createScrollPane() {
+        setAutoscrolls(true);
+        JPanel centered = new JPanel(new GridBagLayout());
+        centered.setBackground(WorkspaceStyle.CANVAS);
+        centered.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 14, 0));
+        centered.add(this);
+        return WorkspaceStyle.scroll(centered);
+    }
+
     @SuppressWarnings("unchecked")
-    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
         btnGroupConvertEncoding = new javax.swing.ButtonGroup();
@@ -129,7 +140,6 @@ public class TrimPanel extends MyJPanel {
         chkReportSheet = new javax.swing.JCheckBox();
         chkDeleteComments = new javax.swing.JCheckBox();
         pnlAdapterTrim = new javax.swing.JPanel();
-        lblAdapterParameter = new javax.swing.JLabel();
         lblSelectAdapter = new javax.swing.JLabel();
         lblSeedMismatch = new javax.swing.JLabel();
         lblPalindromeLikelihood = new javax.swing.JLabel();
@@ -208,17 +218,16 @@ public class TrimPanel extends MyJPanel {
         });
         popupAdapterSeq.add(menuPaste);
 
-        setMinimumSize(new java.awt.Dimension(810, 1950));
-        setPreferredSize(new java.awt.Dimension(810, 1919));
-        setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        setBackground(WorkspaceStyle.CANVAS);
+        setLayout(new GridBagLayout());
 
-        jPanel2.setBackground(new java.awt.Color(109, 112, 137));
-        jPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        WorkspaceStyle.card(jPanel2, 0);
+        jPanel2.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEADING, 17, 15));
 
         btnGroupTrimmingModes.add(rdioSEMode);
-        rdioSEMode.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        rdioSEMode.setForeground(new java.awt.Color(153, 204, 255));
-        rdioSEMode.setText("Single-End Mode");
+        rdioSEMode.setFont(WorkspaceStyle.font(14, java.awt.Font.BOLD));
+        rdioSEMode.setForeground(WorkspaceStyle.INK);
+        rdioSEMode.setText("Single-end");
         rdioSEMode.addItemListener(new java.awt.event.ItemListener() {
             public void itemStateChanged(java.awt.event.ItemEvent evt) {
                 rdioSEModeItemStateChanged(evt);
@@ -232,12 +241,11 @@ public class TrimPanel extends MyJPanel {
                 rdioSEModeMouseExited(evt);
             }
         });
-        jPanel2.add(rdioSEMode, new org.netbeans.lib.awtextra.AbsoluteConstraints(167, 39, -1, -1));
 
         btnGroupTrimmingModes.add(rdioPEMode);
-        rdioPEMode.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        rdioPEMode.setForeground(new java.awt.Color(153, 204, 255));
-        rdioPEMode.setText("Paired-End Mode");
+        rdioPEMode.setFont(WorkspaceStyle.font(14, java.awt.Font.BOLD));
+        rdioPEMode.setForeground(WorkspaceStyle.INK);
+        rdioPEMode.setText("Paired-end");
         rdioPEMode.addItemListener(new java.awt.event.ItemListener() {
             public void itemStateChanged(java.awt.event.ItemEvent evt) {
                 rdioPEModeItemStateChanged(evt);
@@ -251,25 +259,27 @@ public class TrimPanel extends MyJPanel {
                 rdioPEModeMouseExited(evt);
             }
         });
-        jPanel2.add(rdioPEMode, new org.netbeans.lib.awtextra.AbsoluteConstraints(449, 39, -1, -1));
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel1.setText("Select trimming mode");
-        jPanel2.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(7, 3, -1, -1));
+        jLabel1.setFont(WorkspaceStyle.font(18, java.awt.Font.BOLD)); // NOI18N
+        jLabel1.setForeground(WorkspaceStyle.INK);
+        jLabel1.setText("Read layout");
+        jPanel2.add(jLabel1);
+        jPanel2.add(rdioSEMode);
+        jPanel2.add(rdioPEMode);
 
-        add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 810, 80));
 
-        jPanel3.setBackground(new java.awt.Color(109, 112, 137));
-        jPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-        add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 80, 810, 120));
+        WorkspaceStyle.card(jPanel3, 0);
+        jPanel3.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEADING, 18, 18));
+        jPanel3.add(WorkspaceStyle.label("Choose a read layout to select your FASTQ files.",
+                14, java.awt.Font.PLAIN, WorkspaceStyle.MUTED));
 
-        jPanel5.setBackground(new java.awt.Color(45, 51, 81));
+
+        WorkspaceStyle.card(jPanel5, 0);
         jPanel5.setMinimumSize(new java.awt.Dimension(810, 418));
         jPanel5.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         lblLeading.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblLeading.setForeground(new java.awt.Color(170, 204, 255));
+        lblLeading.setForeground(WorkspaceStyle.INK);
         lblLeading.setText("Quality threshold from 5':");
         lblLeading.setToolTipText("Leading\n");
         lblLeading.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -280,7 +290,7 @@ public class TrimPanel extends MyJPanel {
         jPanel5.add(lblLeading, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 220, -1, 30));
 
         lblTrailing.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblTrailing.setForeground(new java.awt.Color(170, 204, 255));
+        lblTrailing.setForeground(WorkspaceStyle.INK);
         lblTrailing.setText("Quality threshold from 3':");
         lblTrailing.setToolTipText("Trailing\n");
         lblTrailing.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -291,7 +301,7 @@ public class TrimPanel extends MyJPanel {
         jPanel5.add(lblTrailing, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 250, -1, 40));
 
         lblHeadCrop.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblHeadCrop.setForeground(new java.awt.Color(170, 204, 255));
+        lblHeadCrop.setForeground(WorkspaceStyle.INK);
         lblHeadCrop.setText("Cut bps from 5':");
         lblHeadCrop.setEnabled(false);
         lblHeadCrop.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -302,7 +312,7 @@ public class TrimPanel extends MyJPanel {
         jPanel5.add(lblHeadCrop, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 60, 145, 30));
 
         lblEndCrop.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblEndCrop.setForeground(new java.awt.Color(170, 204, 255));
+        lblEndCrop.setForeground(WorkspaceStyle.INK);
         lblEndCrop.setText("Cut bps from 3':");
         lblEndCrop.setEnabled(false);
         lblEndCrop.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -402,7 +412,7 @@ public class TrimPanel extends MyJPanel {
         jPanel5.add(chkSlidingWindow, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 370, -1, -1));
 
         lblEachWindow.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblEachWindow.setForeground(new java.awt.Color(170, 204, 255));
+        lblEachWindow.setForeground(WorkspaceStyle.INK);
         lblEachWindow.setText("Size of each window:");
         lblEachWindow.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -412,7 +422,7 @@ public class TrimPanel extends MyJPanel {
         jPanel5.add(lblEachWindow, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 350, -1, 30));
 
         lblMeanQualEachWindow.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblMeanQualEachWindow.setForeground(new java.awt.Color(170, 204, 255));
+        lblMeanQualEachWindow.setForeground(WorkspaceStyle.INK);
         lblMeanQualEachWindow.setText("Mean quality of each windows:");
         lblMeanQualEachWindow.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -421,14 +431,14 @@ public class TrimPanel extends MyJPanel {
         });
         jPanel5.add(lblMeanQualEachWindow, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 390, -1, 30));
 
-        lblWarnSlidingWindow.setBackground(new java.awt.Color(170, 204, 255));
+        lblWarnSlidingWindow.setBackground(WorkspaceStyle.INK);
         lblWarnSlidingWindow.setFont(new java.awt.Font("Segoe UI", 3, 12)); // NOI18N
-        lblWarnSlidingWindow.setForeground(new java.awt.Color(255, 51, 102));
+        lblWarnSlidingWindow.setForeground(WorkspaceStyle.WARNING);
         lblWarnSlidingWindow.setFocusable(false);
         jPanel5.add(lblWarnSlidingWindow, new org.netbeans.lib.awtextra.AbsoluteConstraints(310, 390, 391, 30));
 
         lblQualitySlidingWindows.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        lblQualitySlidingWindows.setForeground(new java.awt.Color(204, 204, 255));
+        lblQualitySlidingWindows.setForeground(WorkspaceStyle.ACCENT);
         lblQualitySlidingWindows.setText("Quality sliding window");
         lblQualitySlidingWindows.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -443,32 +453,32 @@ public class TrimPanel extends MyJPanel {
         });
         jPanel5.add(lblQualitySlidingWindows, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 310, -1, -1));
 
-        lblWarnHeadCrop.setBackground(new java.awt.Color(170, 204, 255));
+        lblWarnHeadCrop.setBackground(WorkspaceStyle.INK);
         lblWarnHeadCrop.setFont(new java.awt.Font("Segoe UI", 3, 12)); // NOI18N
-        lblWarnHeadCrop.setForeground(new java.awt.Color(255, 51, 102));
+        lblWarnHeadCrop.setForeground(WorkspaceStyle.WARNING);
         lblWarnHeadCrop.setFocusable(false);
         jPanel5.add(lblWarnHeadCrop, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 60, 391, 30));
 
-        lblWarnEndCrop.setBackground(new java.awt.Color(170, 204, 255));
+        lblWarnEndCrop.setBackground(WorkspaceStyle.INK);
         lblWarnEndCrop.setFont(new java.awt.Font("Segoe UI", 3, 12)); // NOI18N
-        lblWarnEndCrop.setForeground(new java.awt.Color(255, 51, 102));
+        lblWarnEndCrop.setForeground(WorkspaceStyle.WARNING);
         lblWarnEndCrop.setFocusable(false);
         jPanel5.add(lblWarnEndCrop, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 100, 270, 30));
 
-        lblWarnLeading.setBackground(new java.awt.Color(170, 204, 255));
+        lblWarnLeading.setBackground(WorkspaceStyle.INK);
         lblWarnLeading.setFont(new java.awt.Font("Segoe UI", 3, 12)); // NOI18N
-        lblWarnLeading.setForeground(new java.awt.Color(255, 51, 102));
+        lblWarnLeading.setForeground(WorkspaceStyle.WARNING);
         lblWarnLeading.setFocusable(false);
         jPanel5.add(lblWarnLeading, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 220, 391, 30));
 
-        lblWarnTrailing.setBackground(new java.awt.Color(170, 204, 255));
+        lblWarnTrailing.setBackground(WorkspaceStyle.INK);
         lblWarnTrailing.setFont(new java.awt.Font("Segoe UI", 3, 12)); // NOI18N
-        lblWarnTrailing.setForeground(new java.awt.Color(255, 51, 102));
+        lblWarnTrailing.setForeground(WorkspaceStyle.WARNING);
         lblWarnTrailing.setFocusable(false);
         jPanel5.add(lblWarnTrailing, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 260, 391, 20));
 
         lblEndRepeat.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblEndRepeat.setForeground(new java.awt.Color(170, 204, 255));
+        lblEndRepeat.setForeground(WorkspaceStyle.INK);
         lblEndRepeat.setText("Maximum allowed repeated bps at 3' of each read:");
         lblEndRepeat.setEnabled(false);
         lblEndRepeat.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -496,7 +506,7 @@ public class TrimPanel extends MyJPanel {
         jPanel5.add(spnEndRepeat, new org.netbeans.lib.awtextra.AbsoluteConstraints(708, 181, 70, -1));
 
         lblWarnBaseRepeats.setFont(new java.awt.Font("Segoe UI", 3, 12)); // NOI18N
-        lblWarnBaseRepeats.setForeground(new java.awt.Color(255, 51, 102));
+        lblWarnBaseRepeats.setForeground(WorkspaceStyle.WARNING);
         jPanel5.add(lblWarnBaseRepeats, new org.netbeans.lib.awtextra.AbsoluteConstraints(480, 180, 170, 30));
 
         spnGEndRepeats.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
@@ -510,11 +520,11 @@ public class TrimPanel extends MyJPanel {
         jPanel5.add(spnGEndRepeats, new org.netbeans.lib.awtextra.AbsoluteConstraints(708, 141, 70, 30));
 
         lblWarnGEndRepeats.setFont(new java.awt.Font("Segoe UI", 3, 12)); // NOI18N
-        lblWarnGEndRepeats.setForeground(new java.awt.Color(255, 51, 102));
+        lblWarnGEndRepeats.setForeground(WorkspaceStyle.WARNING);
         jPanel5.add(lblWarnGEndRepeats, new org.netbeans.lib.awtextra.AbsoluteConstraints(480, 140, 170, 30));
 
         lblGEndRepeat.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblGEndRepeat.setForeground(new java.awt.Color(170, 204, 255));
+        lblGEndRepeat.setForeground(WorkspaceStyle.INK);
         lblGEndRepeat.setText("Maximum allowed \"G\" repeats at 3' of each read:");
         lblGEndRepeat.setEnabled(false);
         lblGEndRepeat.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -532,8 +542,8 @@ public class TrimPanel extends MyJPanel {
         jPanel5.add(chkGEndRepeat, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 140, -1, 30));
 
         lblSimpleTrimOptions.setFont(new java.awt.Font("Segoe UI", 1, 22)); // NOI18N
-        lblSimpleTrimOptions.setForeground(new java.awt.Color(204, 204, 255));
-        lblSimpleTrimOptions.setText("Trim options");
+        lblSimpleTrimOptions.setForeground(WorkspaceStyle.ACCENT);
+        lblSimpleTrimOptions.setText("Quality and end trimming");
         lblSimpleTrimOptions.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
         lblSimpleTrimOptions.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -549,7 +559,7 @@ public class TrimPanel extends MyJPanel {
         jPanel5.add(lblSimpleTrimOptions, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 10, -1, 30));
 
         lblIfreadLongerThan.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
-        lblIfreadLongerThan.setForeground(new java.awt.Color(170, 204, 255));
+        lblIfreadLongerThan.setForeground(WorkspaceStyle.INK);
         lblIfreadLongerThan.setText("if read longer than:");
         lblIfreadLongerThan.setEnabled(false);
         jPanel5.add(lblIfreadLongerThan, new org.netbeans.lib.awtextra.AbsoluteConstraints(560, 100, 150, 30));
@@ -559,16 +569,13 @@ public class TrimPanel extends MyJPanel {
         spnEndCropThreshold.setEnabled(false);
         jPanel5.add(spnEndCropThreshold, new org.netbeans.lib.awtextra.AbsoluteConstraints(710, 100, 70, 30));
 
-        add(jPanel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 600, 810, 430));
 
-        jPanel6.setBackground(new java.awt.Color(5, 25, 25));
+        WorkspaceStyle.card(jPanel6, 0);
         jPanel6.setMinimumSize(new java.awt.Dimension(810, 198));
         jPanel6.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        btnLetsTrim.setBackground(new java.awt.Color(246, 36, 89));
-        btnLetsTrim.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        btnLetsTrim.setForeground(new java.awt.Color(255, 255, 255));
-        btnLetsTrim.setText("Let's Trim");
+        WorkspaceStyle.button(btnLetsTrim, true);
+        btnLetsTrim.setText("Run trimming");
         btnLetsTrim.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnLetsTrimActionPerformed(evt);
@@ -577,7 +584,7 @@ public class TrimPanel extends MyJPanel {
         jPanel6.add(btnLetsTrim, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 150, 166, -1));
 
         lblThreads.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblThreads.setForeground(new java.awt.Color(170, 204, 255));
+        lblThreads.setForeground(WorkspaceStyle.INK);
         lblThreads.setText("Multi-Threading:");
         jPanel6.add(lblThreads, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 111, 140, 20));
 
@@ -599,7 +606,7 @@ public class TrimPanel extends MyJPanel {
         jPanel6.add(txtSaveTo, new org.netbeans.lib.awtextra.AbsoluteConstraints(138, 67, 530, -1));
 
         lblSaveTo.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblSaveTo.setForeground(new java.awt.Color(170, 204, 255));
+        lblSaveTo.setForeground(WorkspaceStyle.INK);
         lblSaveTo.setText("Output file:");
         jPanel6.add(lblSaveTo, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 70, 110, -1));
 
@@ -613,17 +620,17 @@ public class TrimPanel extends MyJPanel {
         jPanel6.add(btnCoreCalculation, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 106, 280, -1));
 
         lblFinalizeTrim.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        lblFinalizeTrim.setForeground(new java.awt.Color(255, 255, 255));
-        lblFinalizeTrim.setText("Finalize Trimming");
+        lblFinalizeTrim.setForeground(WorkspaceStyle.INK);
+        lblFinalizeTrim.setText("Output and processing");
         jPanel6.add(lblFinalizeTrim, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, -1, -1));
 
         lblSpecify.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblSpecify.setForeground(new java.awt.Color(170, 204, 255));
+        lblSpecify.setForeground(WorkspaceStyle.INK);
         lblSpecify.setText("Specify number of threads > ");
         lblSpecify.setEnabled(false);
         jPanel6.add(lblSpecify, new org.netbeans.lib.awtextra.AbsoluteConstraints(458, 114, 240, -1));
 
-        btnStop.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        WorkspaceStyle.button(btnStop, false);
         btnStop.setText("Stop!");
         btnStop.setEnabled(false);
         btnStop.addActionListener(new java.awt.event.ActionListener() {
@@ -631,45 +638,27 @@ public class TrimPanel extends MyJPanel {
                 btnStopActionPerformed(evt);
             }
         });
-        jPanel6.add(btnStop, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 170, 130, -1));
+        jPanel6.add(btnStop, new org.netbeans.lib.awtextra.AbsoluteConstraints(502, 150, 100, -1));
 
         chkReportSheet.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        chkReportSheet.setForeground(new java.awt.Color(170, 204, 255));
+        chkReportSheet.setForeground(WorkspaceStyle.INK);
         chkReportSheet.setText("Make report sheet");
         chkReportSheet.setToolTipText("Make report sheet in the output path.");
         jPanel6.add(chkReportSheet, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 180, 180, -1));
 
         chkDeleteComments.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        chkDeleteComments.setForeground(new java.awt.Color(170, 204, 255));
+        chkDeleteComments.setForeground(WorkspaceStyle.INK);
         chkDeleteComments.setSelected(true);
         chkDeleteComments.setText("Delete comments");
         chkDeleteComments.setToolTipText("To reduce output file size");
         jPanel6.add(chkDeleteComments, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 150, 180, -1));
 
-        add(jPanel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 1450, 810, 470));
 
-        pnlAdapterTrim.setBackground(new java.awt.Color(75, 70, 109));
+        WorkspaceStyle.card(pnlAdapterTrim, 0);
         pnlAdapterTrim.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        lblAdapterParameter.setFont(new java.awt.Font("Segoe UI", 1, 22)); // NOI18N
-        lblAdapterParameter.setForeground(new java.awt.Color(204, 204, 255));
-        lblAdapterParameter.setText("Adapter decontaminators");
-        lblAdapterParameter.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
-        lblAdapterParameter.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                lblAdapterParameterMouseClicked(evt);
-            }
-            public void mouseEntered(java.awt.event.MouseEvent evt) {
-                lblAdapterParameterMouseEntered(evt);
-            }
-            public void mouseExited(java.awt.event.MouseEvent evt) {
-                lblAdapterParameterMouseExited(evt);
-            }
-        });
-        pnlAdapterTrim.add(lblAdapterParameter, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 40, -1, 30));
-
         lblSelectAdapter.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblSelectAdapter.setForeground(new java.awt.Color(170, 204, 255));
+        lblSelectAdapter.setForeground(WorkspaceStyle.INK);
         lblSelectAdapter.setText("Select Adapter File:");
         lblSelectAdapter.setEnabled(false);
         lblSelectAdapter.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -680,7 +669,7 @@ public class TrimPanel extends MyJPanel {
         pnlAdapterTrim.add(lblSelectAdapter, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 160, -1, 30));
 
         lblSeedMismatch.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblSeedMismatch.setForeground(new java.awt.Color(170, 204, 255));
+        lblSeedMismatch.setForeground(WorkspaceStyle.INK);
         lblSeedMismatch.setText("Maximum seed mismatches:");
         lblSeedMismatch.setEnabled(false);
         lblSeedMismatch.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -691,7 +680,7 @@ public class TrimPanel extends MyJPanel {
         pnlAdapterTrim.add(lblSeedMismatch, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 200, -1, 30));
 
         lblPalindromeLikelihood.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblPalindromeLikelihood.setForeground(new java.awt.Color(170, 204, 255));
+        lblPalindromeLikelihood.setForeground(WorkspaceStyle.INK);
         lblPalindromeLikelihood.setText("Palindrome clip threshold:");
         lblPalindromeLikelihood.setEnabled(false);
         lblPalindromeLikelihood.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -702,7 +691,7 @@ public class TrimPanel extends MyJPanel {
         pnlAdapterTrim.add(lblPalindromeLikelihood, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 240, -1, 28));
 
         lblMinPrefix.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblMinPrefix.setForeground(new java.awt.Color(170, 204, 255));
+        lblMinPrefix.setForeground(WorkspaceStyle.INK);
         lblMinPrefix.setText("Min adapter length:");
         lblMinPrefix.setEnabled(false);
         lblMinPrefix.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -713,7 +702,7 @@ public class TrimPanel extends MyJPanel {
         pnlAdapterTrim.add(lblMinPrefix, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 320, -1, 28));
 
         lblSequenceLikelihood.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblSequenceLikelihood.setForeground(new java.awt.Color(170, 204, 255));
+        lblSequenceLikelihood.setForeground(WorkspaceStyle.INK);
         lblSequenceLikelihood.setText("Simple clip threshold:");
         lblSequenceLikelihood.setEnabled(false);
         lblSequenceLikelihood.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -724,7 +713,7 @@ public class TrimPanel extends MyJPanel {
         pnlAdapterTrim.add(lblSequenceLikelihood, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 280, -1, 28));
 
         lblKeepBoth.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblKeepBoth.setForeground(new java.awt.Color(170, 204, 255));
+        lblKeepBoth.setForeground(WorkspaceStyle.INK);
         lblKeepBoth.setText("Keep both:");
         lblKeepBoth.setEnabled(false);
         lblKeepBoth.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -785,23 +774,20 @@ public class TrimPanel extends MyJPanel {
         comboKeepBoth.setEnabled(false);
         pnlAdapterTrim.add(comboKeepBoth, new org.netbeans.lib.awtextra.AbsoluteConstraints(710, 360, 70, 28));
 
-        chkAdapterTrim.setBackground(new java.awt.Color(255, 0, 204));
-        chkAdapterTrim.setVisible(false);
-        chkAdapterTrim.addChangeListener(new javax.swing.event.ChangeListener() {
-            public void stateChanged(javax.swing.event.ChangeEvent evt) {
-                chkAdapterTrimStateChanged(evt);
-            }
-        });
-        pnlAdapterTrim.add(chkAdapterTrim, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 40, -1, 30));
+        chkAdapterTrim.setText("Enable adapter trimming");
+        chkAdapterTrim.setFont(WorkspaceStyle.font(13, java.awt.Font.BOLD));
+        chkAdapterTrim.setForeground(WorkspaceStyle.INK);
+        chkAdapterTrim.addItemListener(event -> updateAdapterControls());
+        pnlAdapterTrim.add(chkAdapterTrim, new org.netbeans.lib.awtextra.AbsoluteConstraints(600, 12, 190, 28));
 
         lblWarnsSeedMismatches.setFont(new java.awt.Font("Segoe UI", 3, 12)); // NOI18N
-        lblWarnsSeedMismatches.setForeground(new java.awt.Color(255, 51, 102));
+        lblWarnsSeedMismatches.setForeground(WorkspaceStyle.WARNING);
         pnlAdapterTrim.add(lblWarnsSeedMismatches, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 200, 260, 30));
 
-        lblOptionalField.setFont(new java.awt.Font("Segoe UI", 1, 28)); // NOI18N
-        lblOptionalField.setForeground(new java.awt.Color(255, 255, 255));
-        lblOptionalField.setText("Trim cascade");
-        pnlAdapterTrim.add(lblOptionalField, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 0, -1, -1));
+        lblOptionalField.setFont(WorkspaceStyle.font(18, java.awt.Font.BOLD));
+        lblOptionalField.setForeground(WorkspaceStyle.INK);
+        lblOptionalField.setText("Adapters");
+        pnlAdapterTrim.add(lblOptionalField, new org.netbeans.lib.awtextra.AbsoluteConstraints(18, 12, -1, 28));
 
         txtAdapterSeq.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         txtAdapterSeq.setEnabled(false);
@@ -818,8 +804,8 @@ public class TrimPanel extends MyJPanel {
         pnlAdapterTrim.add(txtAdapterSeq, new org.netbeans.lib.awtextra.AbsoluteConstraints(570, 100, 210, 30));
 
         lblAdapterSeq.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
-        lblAdapterSeq.setForeground(new java.awt.Color(51, 204, 255));
-        lblAdapterSeq.setText("Kmer-based approach");
+        lblAdapterSeq.setForeground(WorkspaceStyle.ACCENT);
+        lblAdapterSeq.setText("Sequence match");
         lblAdapterSeq.setToolTipText("");
         lblAdapterSeq.setEnabled(false);
         lblAdapterSeq.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -827,10 +813,10 @@ public class TrimPanel extends MyJPanel {
                 lblAdapterSeqMouseClicked(evt);
             }
         });
-        pnlAdapterTrim.add(lblAdapterSeq, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 70, 200, 40));
+        pnlAdapterTrim.add(lblAdapterSeq, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 58, 200, 32));
 
         lblWarnAdapterSeq.setFont(new java.awt.Font("Segoe UI", 3, 12)); // NOI18N
-        lblWarnAdapterSeq.setForeground(new java.awt.Color(255, 51, 102));
+        lblWarnAdapterSeq.setForeground(WorkspaceStyle.WARNING);
         pnlAdapterTrim.add(lblWarnAdapterSeq, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 100, 350, 30));
 
         btnGroupAdapters.add(rdioAdapterSeqApproach);
@@ -841,7 +827,7 @@ public class TrimPanel extends MyJPanel {
                 rdioAdapterSeqApproachItemStateChanged(evt);
             }
         });
-        pnlAdapterTrim.add(rdioAdapterSeqApproach, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 70, -1, 40));
+        pnlAdapterTrim.add(rdioAdapterSeqApproach, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 58, -1, 32));
 
         btnGroupAdapters.add(rdioTrimmomaticApproach);
         rdioTrimmomaticApproach.setToolTipText("Trimmomatic decontaminator");
@@ -854,7 +840,7 @@ public class TrimPanel extends MyJPanel {
         pnlAdapterTrim.add(rdioTrimmomaticApproach, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 130, -1, 30));
 
         lblAdapterSeq1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblAdapterSeq1.setForeground(new java.awt.Color(170, 204, 255));
+        lblAdapterSeq1.setForeground(WorkspaceStyle.INK);
         lblAdapterSeq1.setText("Adapter Sequence:");
         lblAdapterSeq1.setEnabled(false);
         lblAdapterSeq1.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -865,8 +851,8 @@ public class TrimPanel extends MyJPanel {
         pnlAdapterTrim.add(lblAdapterSeq1, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 100, 160, 30));
 
         lblTrimmomaticApproach.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
-        lblTrimmomaticApproach.setForeground(new java.awt.Color(51, 204, 255));
-        lblTrimmomaticApproach.setText("Trimmomatic approach");
+        lblTrimmomaticApproach.setForeground(WorkspaceStyle.ACCENT);
+        lblTrimmomaticApproach.setText("Adapter file");
         lblTrimmomaticApproach.setEnabled(false);
         lblTrimmomaticApproach.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -883,32 +869,31 @@ public class TrimPanel extends MyJPanel {
         pnlAdapterTrim.add(chkMinAdapterLen, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 320, -1, 30));
 
         chkReverseComplement.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        chkReverseComplement.setForeground(new java.awt.Color(170, 204, 255));
+        chkReverseComplement.setForeground(WorkspaceStyle.INK);
         chkReverseComplement.setSelected(true);
         chkReverseComplement.setText("Consider reverse complement");
         chkReverseComplement.setVisible(false);
         pnlAdapterTrim.add(chkReverseComplement, new org.netbeans.lib.awtextra.AbsoluteConstraints(543, 80, 240, 20));
 
         lblWarnsPalindromeLikelihood.setFont(new java.awt.Font("Segoe UI", 3, 12)); // NOI18N
-        lblWarnsPalindromeLikelihood.setForeground(new java.awt.Color(255, 51, 102));
+        lblWarnsPalindromeLikelihood.setForeground(WorkspaceStyle.WARNING);
         pnlAdapterTrim.add(lblWarnsPalindromeLikelihood, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 240, 260, 30));
 
         lblWarnsSimpleLikelihood.setFont(new java.awt.Font("Segoe UI", 3, 12)); // NOI18N
-        lblWarnsSimpleLikelihood.setForeground(new java.awt.Color(255, 51, 102));
+        lblWarnsSimpleLikelihood.setForeground(WorkspaceStyle.WARNING);
         pnlAdapterTrim.add(lblWarnsSimpleLikelihood, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 280, 260, 30));
 
         lblWarnsMinAdapterLen.setFont(new java.awt.Font("Segoe UI", 3, 12)); // NOI18N
-        lblWarnsMinAdapterLen.setForeground(new java.awt.Color(255, 51, 102));
+        lblWarnsMinAdapterLen.setForeground(WorkspaceStyle.WARNING);
         pnlAdapterTrim.add(lblWarnsMinAdapterLen, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 320, 260, 30));
 
-        add(pnlAdapterTrim, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 200, 810, 400));
 
-        jPanel4.setBackground(new java.awt.Color(45, 51, 81));
+        WorkspaceStyle.card(jPanel4, 0);
         jPanel4.setMinimumSize(new java.awt.Dimension(810, 398));
         jPanel4.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         lblMaxLen.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblMaxLen.setForeground(new java.awt.Color(170, 204, 255));
+        lblMaxLen.setForeground(WorkspaceStyle.INK);
         lblMaxLen.setText("Maximum length of each read:");
         lblMaxLen.setEnabled(false);
         lblMaxLen.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -942,7 +927,7 @@ public class TrimPanel extends MyJPanel {
         jPanel4.add(chkMeanQual, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 260, -1, 30));
 
         lblMeanQual.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblMeanQual.setForeground(new java.awt.Color(170, 204, 255));
+        lblMeanQual.setForeground(WorkspaceStyle.INK);
         lblMeanQual.setText("Minimum average quality of each read:");
         lblMeanQual.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -952,7 +937,7 @@ public class TrimPanel extends MyJPanel {
         jPanel4.add(lblMeanQual, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 260, 350, 30));
 
         lblMinLen.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblMinLen.setForeground(new java.awt.Color(170, 204, 255));
+        lblMinLen.setForeground(WorkspaceStyle.INK);
         lblMinLen.setText("Minimum length of each read:");
         lblMinLen.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -991,14 +976,14 @@ public class TrimPanel extends MyJPanel {
 
         btnGroupConvertEncoding.add(rdioPhred33);
         rdioPhred33.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        rdioPhred33.setForeground(new java.awt.Color(170, 204, 255));
+        rdioPhred33.setForeground(WorkspaceStyle.INK);
         rdioPhred33.setText("Phred 33");
         rdioPhred33.setEnabled(false);
         jPanel4.add(rdioPhred33, new org.netbeans.lib.awtextra.AbsoluteConstraints(540, 380, -1, -1));
 
         btnGroupConvertEncoding.add(rdioPhred64);
         rdioPhred64.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        rdioPhred64.setForeground(new java.awt.Color(170, 204, 255));
+        rdioPhred64.setForeground(WorkspaceStyle.INK);
         rdioPhred64.setText("Phred 64");
         rdioPhred64.setEnabled(false);
         jPanel4.add(rdioPhred64, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 380, -1, -1));
@@ -1011,8 +996,8 @@ public class TrimPanel extends MyJPanel {
         jPanel4.add(chk3364, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 380, -1, 30));
 
         lblEndTrim.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        lblEndTrim.setForeground(new java.awt.Color(204, 204, 255));
-        lblEndTrim.setText("End options");
+        lblEndTrim.setForeground(WorkspaceStyle.ACCENT);
+        lblEndTrim.setText("Read filters and encoding");
         lblEndTrim.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 lblEndTrimMouseClicked(evt);
@@ -1027,23 +1012,23 @@ public class TrimPanel extends MyJPanel {
         jPanel4.add(lblEndTrim, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 140, -1, -1));
 
         lblWarnEachReadMeanQual.setFont(new java.awt.Font("Segoe UI", 3, 12)); // NOI18N
-        lblWarnEachReadMeanQual.setForeground(new java.awt.Color(255, 51, 102));
+        lblWarnEachReadMeanQual.setForeground(WorkspaceStyle.WARNING);
         jPanel4.add(lblWarnEachReadMeanQual, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 260, 300, 30));
 
-        lblWarnMaxLen.setBackground(new java.awt.Color(170, 204, 255));
+        lblWarnMaxLen.setBackground(WorkspaceStyle.INK);
         lblWarnMaxLen.setFont(new java.awt.Font("Segoe UI", 3, 12)); // NOI18N
-        lblWarnMaxLen.setForeground(new java.awt.Color(255, 51, 102));
+        lblWarnMaxLen.setForeground(WorkspaceStyle.WARNING);
         lblWarnMaxLen.setFocusable(false);
         jPanel4.add(lblWarnMaxLen, new org.netbeans.lib.awtextra.AbsoluteConstraints(310, 170, 379, 40));
 
-        lblWarnMinLen.setBackground(new java.awt.Color(170, 204, 255));
+        lblWarnMinLen.setBackground(WorkspaceStyle.INK);
         lblWarnMinLen.setFont(new java.awt.Font("Segoe UI", 3, 12)); // NOI18N
-        lblWarnMinLen.setForeground(new java.awt.Color(255, 51, 102));
+        lblWarnMinLen.setForeground(WorkspaceStyle.WARNING);
         lblWarnMinLen.setFocusable(false);
         jPanel4.add(lblWarnMinLen, new org.netbeans.lib.awtextra.AbsoluteConstraints(301, 220, 390, 30));
 
         lblStrictness.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblStrictness.setForeground(new java.awt.Color(170, 204, 255));
+        lblStrictness.setForeground(WorkspaceStyle.INK);
         lblStrictness.setText("Strictness:");
         lblStrictness.setEnabled(false);
         lblStrictness.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -1070,20 +1055,20 @@ public class TrimPanel extends MyJPanel {
         });
         jPanel4.add(spnStrictness, new org.netbeans.lib.awtextra.AbsoluteConstraints(710, 80, 70, -1));
 
-        lblWarnStrictness.setBackground(new java.awt.Color(170, 204, 255));
+        lblWarnStrictness.setBackground(WorkspaceStyle.INK);
         lblWarnStrictness.setFont(new java.awt.Font("Segoe UI", 3, 12)); // NOI18N
-        lblWarnStrictness.setForeground(new java.awt.Color(255, 51, 102));
+        lblWarnStrictness.setForeground(WorkspaceStyle.WARNING);
         lblWarnStrictness.setFocusable(false);
         jPanel4.add(lblWarnStrictness, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 80, 450, 40));
 
-        lblWarnTargetLen.setBackground(new java.awt.Color(170, 204, 255));
+        lblWarnTargetLen.setBackground(WorkspaceStyle.INK);
         lblWarnTargetLen.setFont(new java.awt.Font("Segoe UI", 3, 12)); // NOI18N
-        lblWarnTargetLen.setForeground(new java.awt.Color(255, 51, 102));
+        lblWarnTargetLen.setForeground(WorkspaceStyle.WARNING);
         lblWarnTargetLen.setFocusable(false);
         jPanel4.add(lblWarnTargetLen, new org.netbeans.lib.awtextra.AbsoluteConstraints(260, 40, 440, 36));
 
         lblTargetLength.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblTargetLength.setForeground(new java.awt.Color(170, 204, 255));
+        lblTargetLength.setForeground(WorkspaceStyle.INK);
         lblTargetLength.setText("Target length of reads:");
         lblTargetLength.setEnabled(false);
         lblTargetLength.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -1104,7 +1089,7 @@ public class TrimPanel extends MyJPanel {
         jPanel4.add(spnTargetLength, new org.netbeans.lib.awtextra.AbsoluteConstraints(710, 40, 72, -1));
 
         lblAdaptiveErrorCorrector.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        lblAdaptiveErrorCorrector.setForeground(new java.awt.Color(204, 204, 255));
+        lblAdaptiveErrorCorrector.setForeground(WorkspaceStyle.ACCENT);
         lblAdaptiveErrorCorrector.setText("Adaptive error correction");
         lblAdaptiveErrorCorrector.setToolTipText("MaxInfo function of trimmomatic.");
         lblAdaptiveErrorCorrector.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -1121,7 +1106,7 @@ public class TrimPanel extends MyJPanel {
         jPanel4.add(lblAdaptiveErrorCorrector, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 10, -1, -1));
 
         lblMaxGCcontent.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblMaxGCcontent.setForeground(new java.awt.Color(170, 204, 255));
+        lblMaxGCcontent.setForeground(WorkspaceStyle.INK);
         lblMaxGCcontent.setText("Maximum GC content of each read:");
         lblMaxGCcontent.setEnabled(false);
         lblMaxGCcontent.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -1132,7 +1117,7 @@ public class TrimPanel extends MyJPanel {
         jPanel4.add(lblMaxGCcontent, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 300, 300, 30));
 
         lblWarnMaxGC.setFont(new java.awt.Font("Segoe UI", 3, 12)); // NOI18N
-        lblWarnMaxGC.setForeground(new java.awt.Color(255, 51, 102));
+        lblWarnMaxGC.setForeground(WorkspaceStyle.WARNING);
         jPanel4.add(lblWarnMaxGC, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 300, 330, 30));
 
         chkMaxGC.addChangeListener(new javax.swing.event.ChangeListener() {
@@ -1153,7 +1138,7 @@ public class TrimPanel extends MyJPanel {
         jPanel4.add(spnMaxGC, new org.netbeans.lib.awtextra.AbsoluteConstraints(710, 300, 70, -1));
 
         lblMinGCcontent.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblMinGCcontent.setForeground(new java.awt.Color(170, 204, 255));
+        lblMinGCcontent.setForeground(WorkspaceStyle.INK);
         lblMinGCcontent.setText("Minimum GC content of each read:");
         lblMinGCcontent.setEnabled(false);
         lblMinGCcontent.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -1171,7 +1156,7 @@ public class TrimPanel extends MyJPanel {
         jPanel4.add(chkMinGC, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 340, -1, 30));
 
         lblWarnMinGC.setFont(new java.awt.Font("Segoe UI", 3, 12)); // NOI18N
-        lblWarnMinGC.setForeground(new java.awt.Color(255, 51, 102));
+        lblWarnMinGC.setForeground(WorkspaceStyle.WARNING);
         jPanel4.add(lblWarnMinGC, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 340, 330, 30));
 
         spnMinGC.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
@@ -1185,7 +1170,7 @@ public class TrimPanel extends MyJPanel {
         jPanel4.add(spnMinGC, new org.netbeans.lib.awtextra.AbsoluteConstraints(710, 340, 70, -1));
 
         lblConvertQualities.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblConvertQualities.setForeground(new java.awt.Color(170, 204, 255));
+        lblConvertQualities.setForeground(WorkspaceStyle.INK);
         lblConvertQualities.setText("Convert qualities encoding to:");
         lblConvertQualities.setEnabled(false);
         lblConvertQualities.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -1195,11 +1180,25 @@ public class TrimPanel extends MyJPanel {
         });
         jPanel4.add(lblConvertQualities, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 380, 300, 30));
 
-        add(jPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 1030, 810, 420));
-    }// </editor-fold>//GEN-END:initComponents
+        addSection(jPanel2, 56);
+        addSection(jPanel3, 120);
+        addSection(pnlAdapterTrim, ADAPTER_COLLAPSED_HEIGHT);
+        addSection(jPanel5, 430);
+        addSection(jPanel4, 420);
+        addSection(jPanel6, 216);
+    }
+
+    private void addSection(JPanel panel, int height) {
+        panel.setPreferredSize(new Dimension(FORM_WIDTH, height));
+        GridBagConstraints row = new GridBagConstraints();
+        row.gridx = 0;
+        row.insets = new Insets(12, 0, 0, 0);
+        row.fill = GridBagConstraints.HORIZONTAL;
+        add(panel, row);
+    }
 
 
-    private void rdioPEModeItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_rdioPEModeItemStateChanged
+    private void rdioPEModeItemStateChanged(java.awt.event.ItemEvent evt) {
 
         if (evt.getStateChange() == java.awt.event.ItemEvent.SELECTED) {
 
@@ -1214,17 +1213,19 @@ public class TrimPanel extends MyJPanel {
             chkPairValidator = new javax.swing.JCheckBox();
 
             lblImportFile1.setFont(new java.awt.Font("Segoe UI", 1, 14));
-            lblImportFile1.setForeground(new java.awt.Color(170, 204, 255));
-            lblImportFile1.setText("Import Forward File :");
+            lblImportFile1.setForeground(WorkspaceStyle.INK);
+            lblImportFile1.setText("Forward FASTQ");
+            lblImportFile1.setLabelFor(txtImportFile1);
 
             lblImportFile2.setFont(new java.awt.Font("Segoe UI", 1, 14));
-            lblImportFile2.setForeground(new java.awt.Color(170, 204, 255));
-            lblImportFile2.setText("Import Reverse File :");
+            lblImportFile2.setForeground(WorkspaceStyle.INK);
+            lblImportFile2.setText("Reverse FASTQ");
+            lblImportFile2.setLabelFor(txtImportFile2);
 
-            btnImportFile1.setFont(new java.awt.Font("Segoe UI", 1, 14));
+            WorkspaceStyle.button(btnImportFile1, false);
             btnImportFile1.setText("Browse");
 
-            btnImportFile2.setFont(new java.awt.Font("Segoe UI", 1, 14));
+            WorkspaceStyle.button(btnImportFile2, false);
             btnImportFile2.setText("Browse");
 
             txtImportFile1.setFont(new java.awt.Font("Segoe UI", 1, 14));
@@ -1237,72 +1238,19 @@ public class TrimPanel extends MyJPanel {
                     + "<b>Warning:</b> If you specify wrong, all inputted reads will throw away.</html>");
 
             lblPhred.setFont(new java.awt.Font("Segoe UI", 1, 12));
-            lblPhred.setForeground(new java.awt.Color(170, 204, 255));
-            lblPhred.setText("Select encoding Phred score of your files :");
+            lblPhred.setForeground(WorkspaceStyle.INK);
+            lblPhred.setText("Quality encoding");
+            lblPhred.setLabelFor(comboPhred);
 
             chkPairValidator.setFont(new java.awt.Font("Segoe UI", 1, 12));
-            chkPairValidator.setForeground(new java.awt.Color(170, 204, 255));
+            chkPairValidator.setForeground(WorkspaceStyle.INK);
             chkPairValidator.setSelected(false);
             chkPairValidator.setText("Validate pair reads");
             chkPairValidator.setToolTipText("<html><b>Warning:</b> This function is so time-consuming.</html>");
 
-            javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
-            jPanel3.setLayout(jPanel3Layout);
-            jPanel3Layout.setHorizontalGroup(
-                    jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(jPanel3Layout.createSequentialGroup()
-                                    .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                    .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                            .addGroup(jPanel3Layout.createSequentialGroup()
-                                                    .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                                            .addComponent(lblImportFile1, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 115, Short.MAX_VALUE)
-                                                            .addComponent(lblImportFile2, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                                    .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                                            .addComponent(txtImportFile1, javax.swing.GroupLayout.PREFERRED_SIZE, 410, Short.MAX_VALUE)
-                                                            .addComponent(txtImportFile2, javax.swing.GroupLayout.PREFERRED_SIZE, 410, Short.MAX_VALUE)))
-                                            .addGroup(jPanel3Layout.createSequentialGroup()
-                                                    .addComponent(chkPairValidator)
-                                                    .addGap(45, 45, 45)
-                                                    .addComponent(lblPhred)))
-                                    .addGap(20, 20, 20)
-                                    .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                            .addComponent(comboPhred, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(btnImportFile2, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(btnImportFile1, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                    .addContainerGap(65, Short.MAX_VALUE))
-            );
-
-            jPanel3Layout.setVerticalGroup(
-                    jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(jPanel3Layout.createSequentialGroup()
-                                    .addGap(15, 15, 15)
-                                    .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
-                                            .addComponent(txtImportFile1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(lblImportFile1)
-                                            .addComponent(btnImportFile1, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                    .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
-                                            .addComponent(txtImportFile2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(lblImportFile2)
-                                            .addComponent(btnImportFile2, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                    .addGap(5, 5, 5)
-                                    .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
-                                            .addComponent(lblPhred)
-                                            .addComponent(comboPhred, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(chkPairValidator)))
-            );
-            add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 80, 810, 120));
-            btnImportFile1.addMouseListener(new java.awt.event.MouseAdapter() {
-                public void mouseClicked(java.awt.event.MouseEvent evt) {
-                    btnImportFile1MouseClicked(evt);
-                }
-            });
-            btnImportFile2.addMouseListener(new java.awt.event.MouseAdapter() {
-                public void mouseClicked(java.awt.event.MouseEvent evt) {
-                    btnImportFile2MouseClicked(evt);
-                }
-            });
+            layoutInputFiles(true);
+            btnImportFile1.addActionListener(event -> browseInput1());
+            btnImportFile2.addActionListener(event -> browseInput2());
             lblSaveTo.setText("Output Path:");
             if (chkAdapterTrim.isSelected()) {
                 if (rdioTrimmomaticApproach.isSelected()) {
@@ -1311,32 +1259,12 @@ public class TrimPanel extends MyJPanel {
                     activateAdapterSeqApproach();
                 }
             }
-        } else {
-            Container PE1 = lblImportFile1.getParent();
-            Container PE2 = btnImportFile1.getParent();
-            Container PE3 = txtImportFile1.getParent();
-            Container PE4 = lblImportFile2.getParent();
-            Container PE5 = btnImportFile2.getParent();
-            Container PE6 = txtImportFile2.getParent();
-            Container PE7 = lblPhred.getParent();
-            Container PE8 = comboPhred.getParent();
-            Container PE9 = chkPairValidator.getParent();
-
-            PE1.remove(lblImportFile1);
-            PE2.remove(txtImportFile1);
-            PE3.remove(btnImportFile1);
-            PE4.remove(lblImportFile2);
-            PE5.remove(txtImportFile2);
-            PE6.remove(btnImportFile2);
-            PE7.remove(lblPhred);
-            PE8.remove(comboPhred);
-            PE9.remove(chkPairValidator);
         }
         txtSaveTo.setText("");
-    }//GEN-LAST:event_rdioPEModeItemStateChanged
+    }
 
 
-    private void rdioSEModeItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_rdioSEModeItemStateChanged
+    private void rdioSEModeItemStateChanged(java.awt.event.ItemEvent evt) {
 
         if (evt.getStateChange() == java.awt.event.ItemEvent.SELECTED) {
             btnImportFile1 = new javax.swing.JButton();
@@ -1348,53 +1276,20 @@ public class TrimPanel extends MyJPanel {
             comboPhred.setToolTipText("<html>If we couldn't detect Phred score of your file, choose your own.<br>"
                     + "<b>Warning:</b> If you specify wrong, all inputted reads will throw away.</html>");
             comboPhred.setFont(new java.awt.Font("Segoe UI", 1, 12));
-            lblPhred.setText("Select encoding Phred score of your file:");
-            lblPhred.setForeground(new java.awt.Color(170, 204, 255));
+            lblPhred.setText("Quality encoding");
+            lblPhred.setLabelFor(comboPhred);
+            lblPhred.setForeground(WorkspaceStyle.INK);
             lblPhred.setFont(new java.awt.Font("Segoe UI", 1, 12));
             btnImportFile1.setText("Browse");
-            btnImportFile1.setFont(new java.awt.Font("Segoe UI", 1, 14));
+            WorkspaceStyle.button(btnImportFile1, false);
             lblImportFile1.setFont(new java.awt.Font("Segoe UI", 1, 14));
-            lblImportFile1.setForeground(new java.awt.Color(170, 204, 255));
-            lblImportFile1.setText("Import FASTQ File:");
+            lblImportFile1.setForeground(WorkspaceStyle.INK);
+            lblImportFile1.setText("Input FASTQ");
+            lblImportFile1.setLabelFor(txtImportFile1);
             txtImportFile1.setFont(new java.awt.Font("Segoe UI", 1, 14));
-            javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
-            jPanel3.setLayout(jPanel3Layout);
-            jPanel3Layout.setHorizontalGroup(
-                    jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(jPanel3Layout.createSequentialGroup()
-                                    .addGap(35, 35, 35)
-                                    .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                            .addGroup(jPanel3Layout.createSequentialGroup()
-                                                    .addComponent(lblImportFile1)
-                                                    .addGap(26, 26, 26)
-                                                    .addComponent(txtImportFile1, javax.swing.GroupLayout.PREFERRED_SIZE, 410, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                            .addComponent(lblPhred))
-                                    .addGap(29, 29, 29)
-                                    .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
-                                            .addComponent(comboPhred, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(btnImportFile1, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)))
-            );
-
-            jPanel3Layout.setVerticalGroup(
-                    jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(jPanel3Layout.createSequentialGroup()
-                                    .addGap(34, 34, 34)
-                                    .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
-                                            .addComponent(txtImportFile1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(lblImportFile1)
-                                            .addComponent(btnImportFile1))
-                                    .addGap(15, 15, 15)
-                                    .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                            .addComponent(comboPhred, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(lblPhred)))
-            );
-
-            add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 80, 810, 120));
-            btnImportFile1.addMouseListener(new java.awt.event.MouseAdapter() {
-                public void mouseClicked(java.awt.event.MouseEvent evt) {
-                    btnImportFile1MouseClicked(evt);
-                }
-            });
+            layoutInputFiles(false);
+            btnImportFile1.addActionListener(event -> browseInput1());
+            lblSaveTo.setText("Output file");
             if (chkAdapterTrim.isSelected()) {
                 if (rdioTrimmomaticApproach.isSelected()) {
                     activateTrimmomaticApproach();
@@ -1402,23 +1297,42 @@ public class TrimPanel extends MyJPanel {
                     activateAdapterSeqApproach();
                 }
             }
-        } else {
-            Container PE1 = lblImportFile1.getParent();
-            Container PE2 = btnImportFile1.getParent();
-            Container PE3 = txtImportFile1.getParent();
-            Container PE4 = lblPhred.getParent();
-            Container PE5 = comboPhred.getParent();
-            PE1.remove(lblImportFile1);
-            PE2.remove(txtImportFile1);
-            PE3.remove(btnImportFile1);
-            PE4.remove(lblPhred);
-            PE5.remove(comboPhred);
         }
         txtSaveTo.setText("");
 
-    }//GEN-LAST:event_rdioSEModeItemStateChanged
+    }
 
-    private void btnImportFile1MouseClicked(java.awt.event.MouseEvent evt) {
+    private void layoutInputFiles(boolean paired) {
+        jPanel3.removeAll();
+        jPanel3.setLayout(new GridBagLayout());
+        addInputRow(0, lblImportFile1, txtImportFile1, btnImportFile1);
+        if (paired) {
+            addInputRow(1, lblImportFile2, txtImportFile2, btnImportFile2);
+        }
+        addInputRow(paired ? 2 : 1, lblPhred, comboPhred, paired ? chkPairValidator : null);
+        jPanel3.revalidate();
+        revalidate();
+        repaint();
+    }
+
+    private void addInputRow(int row, javax.swing.JComponent label, javax.swing.JComponent field,
+            javax.swing.JComponent action) {
+        GridBagConstraints cell = new GridBagConstraints();
+        cell.gridy = row;
+        cell.insets = new Insets(2, 8, 2, 8);
+        cell.anchor = GridBagConstraints.LINE_START;
+        jPanel3.add(label, cell);
+        cell.weightx = 1;
+        cell.fill = GridBagConstraints.HORIZONTAL;
+        jPanel3.add(field, cell);
+        if (action != null) {
+            cell.weightx = 0;
+            cell.fill = GridBagConstraints.NONE;
+            jPanel3.add(action, cell);
+        }
+    }
+
+    private void browseInput1() {
         JFileChooser ImportFile1;
         if (lastDirectory == null) {
             ImportFile1 = new JFileChooser();
@@ -1435,7 +1349,7 @@ public class TrimPanel extends MyJPanel {
         }
     }
 
-    private void btnImportFile2MouseClicked(java.awt.event.MouseEvent evt) {
+    private void browseInput2() {
         JFileChooser ImportFile2;
         if (lastDirectory == null) {
             ImportFile2 = new JFileChooser();
@@ -1452,15 +1366,15 @@ public class TrimPanel extends MyJPanel {
         }
     }
 
-    private void lblLeadingMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblLeadingMouseClicked
+    private void lblLeadingMouseClicked(java.awt.event.MouseEvent evt) {
         if (chkLeading.isSelected()) {
             chkLeading.setSelected(false);
         } else {
             chkLeading.setSelected(true);
         }
-    }//GEN-LAST:event_lblLeadingMouseClicked
+    }
 
-    private void chkLeadingStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_chkLeadingStateChanged
+    private void chkLeadingStateChanged(javax.swing.event.ChangeEvent evt) {
         if (chkLeading.isSelected()) {
             spnLeading.setEnabled(true);
             lblLeading.setEnabled(true);
@@ -1470,9 +1384,9 @@ public class TrimPanel extends MyJPanel {
             lblLeading.setEnabled(false);
             lblWarnLeading.setText("");
         }
-    }//GEN-LAST:event_chkLeadingStateChanged
+    }
 
-    private void chkTrailingStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_chkTrailingStateChanged
+    private void chkTrailingStateChanged(javax.swing.event.ChangeEvent evt) {
         if (chkTrailing.isSelected()) {
             spnTrailing.setEnabled(true);
             lblTrailing.setEnabled(true);
@@ -1482,9 +1396,9 @@ public class TrimPanel extends MyJPanel {
             lblTrailing.setEnabled(false);
             lblWarnTrailing.setText("");
         }
-    }//GEN-LAST:event_chkTrailingStateChanged
+    }
 
-    private void chkHeadCropStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_chkHeadCropStateChanged
+    private void chkHeadCropStateChanged(javax.swing.event.ChangeEvent evt) {
         if (chkHeadCrop.isSelected()) {
             spnHeadCrop.setEnabled(true);
             lblHeadCrop.setEnabled(true);
@@ -1494,9 +1408,9 @@ public class TrimPanel extends MyJPanel {
             lblHeadCrop.setEnabled(false);
             lblWarnHeadCrop.setText("");
         }
-    }//GEN-LAST:event_chkHeadCropStateChanged
+    }
 
-    private void chkEndCropStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_chkEndCropStateChanged
+    private void chkEndCropStateChanged(javax.swing.event.ChangeEvent evt) {
         if (chkEndCrop.isSelected()) {
             spnEndCrop.setEnabled(true);
             lblEndCrop.setEnabled(true);
@@ -1510,9 +1424,9 @@ public class TrimPanel extends MyJPanel {
             spnEndCropThreshold.setEnabled(false);
             lblWarnEndCrop.setText("");
         }
-    }//GEN-LAST:event_chkEndCropStateChanged
+    }
 
-    private void chkMaxLenStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_chkMaxLenStateChanged
+    private void chkMaxLenStateChanged(javax.swing.event.ChangeEvent evt) {
         if (chkMaxLen.isSelected()) {
             spnMaxLen.setEnabled(true);
             lblMaxLen.setEnabled(true);
@@ -1522,9 +1436,9 @@ public class TrimPanel extends MyJPanel {
             spnMaxLen.setEnabled(false);
             lblMaxLen.setEnabled(false);
         }
-    }//GEN-LAST:event_chkMaxLenStateChanged
+    }
 
-    private void chkMinLenStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_chkMinLenStateChanged
+    private void chkMinLenStateChanged(javax.swing.event.ChangeEvent evt) {
         if (chkMinLen.isSelected()) {
             spnMinLen.setEnabled(true);
             lblMinLen.setEnabled(true);
@@ -1534,9 +1448,9 @@ public class TrimPanel extends MyJPanel {
             spnMinLen.setEnabled(false);
             lblMinLen.setEnabled(false);
         }
-    }//GEN-LAST:event_chkMinLenStateChanged
+    }
 
-    private void chkMeanQualStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_chkMeanQualStateChanged
+    private void chkMeanQualStateChanged(javax.swing.event.ChangeEvent evt) {
         if (chkMeanQual.isSelected()) {
             spnMeanQual.setEnabled(true);
             lblMeanQual.setEnabled(true);
@@ -1546,56 +1460,56 @@ public class TrimPanel extends MyJPanel {
             spnMeanQual.setEnabled(false);
             lblMeanQual.setEnabled(false);
         }
-    }//GEN-LAST:event_chkMeanQualStateChanged
+    }
 
-    private void lblTrailingMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblTrailingMouseClicked
+    private void lblTrailingMouseClicked(java.awt.event.MouseEvent evt) {
         if (chkTrailing.isSelected()) {
             chkTrailing.setSelected(false);
         } else {
             chkTrailing.setSelected(true);
         }
-    }//GEN-LAST:event_lblTrailingMouseClicked
+    }
 
-    private void lblHeadCropMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblHeadCropMouseClicked
+    private void lblHeadCropMouseClicked(java.awt.event.MouseEvent evt) {
         if (chkHeadCrop.isSelected()) {
             chkHeadCrop.setSelected(false);
         } else {
             chkHeadCrop.setSelected(true);
         }
-    }//GEN-LAST:event_lblHeadCropMouseClicked
+    }
 
-    private void lblEndCropMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblEndCropMouseClicked
+    private void lblEndCropMouseClicked(java.awt.event.MouseEvent evt) {
         if (chkEndCrop.isSelected()) {
             chkEndCrop.setSelected(false);
         } else {
             chkEndCrop.setSelected(true);
         }
-    }//GEN-LAST:event_lblEndCropMouseClicked
+    }
 
-    private void lblMaxLenMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblMaxLenMouseClicked
+    private void lblMaxLenMouseClicked(java.awt.event.MouseEvent evt) {
         if (chkMaxLen.isSelected()) {
             chkMaxLen.setSelected(false);
         } else {
             chkMaxLen.setSelected(true);
-        }    }//GEN-LAST:event_lblMaxLenMouseClicked
+        }    }
 
-    private void lblMinLenMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblMinLenMouseClicked
+    private void lblMinLenMouseClicked(java.awt.event.MouseEvent evt) {
         if (chkMinLen.isSelected()) {
             chkMinLen.setSelected(false);
         } else {
             chkMinLen.setSelected(true);
         }
-    }//GEN-LAST:event_lblMinLenMouseClicked
+    }
 
-    private void lblMeanQualMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblMeanQualMouseClicked
+    private void lblMeanQualMouseClicked(java.awt.event.MouseEvent evt) {
         if (chkMeanQual.isSelected()) {
             chkMeanQual.setSelected(false);
         } else {
             chkMeanQual.setSelected(true);
         }
-    }//GEN-LAST:event_lblMeanQualMouseClicked
+    }
 
-    private void chkSlidingWindowStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_chkSlidingWindowStateChanged
+    private void chkSlidingWindowStateChanged(javax.swing.event.ChangeEvent evt) {
         if (chkSlidingWindow.isSelected()) {
             lblEachWindow.setEnabled(true);
             lblMeanQualEachWindow.setEnabled(true);
@@ -1609,9 +1523,9 @@ public class TrimPanel extends MyJPanel {
             spnMeanQualityOfEachWindow.setEnabled(false);
             lblWarnSlidingWindow.setText("");
         }
-    }//GEN-LAST:event_chkSlidingWindowStateChanged
+    }
 
-    private void btnSaveToActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSaveToActionPerformed
+    private void btnSaveToActionPerformed(java.awt.event.ActionEvent evt) {
 
         if (rdioSEMode.isSelected()) {
             JFileChooser SaveTo;
@@ -1658,7 +1572,7 @@ public class TrimPanel extends MyJPanel {
         } else {
             JOptionPane.showMessageDialog(null, "Select the desired mode of trimming.", "Warning", JOptionPane.OK_OPTION);
         }
-    }//GEN-LAST:event_btnSaveToActionPerformed
+    }
 
     public void trimComponentsStarter() {
         progBar = new javax.swing.JProgressBar();
@@ -1671,7 +1585,7 @@ public class TrimPanel extends MyJPanel {
         progBar.setString("Waiting to start...");
 
         txtDetails.setEditable(false);
-        txtDetails.setBackground(new java.awt.Color(108, 122, 137));
+        txtDetails.setBackground(WorkspaceStyle.CANVAS);
         txtDetails.setColumns(20);
         txtDetails.setFont(new java.awt.Font("Segoe UI", 0, 14));
         txtDetails.setLineWrap(true);
@@ -1683,36 +1597,17 @@ public class TrimPanel extends MyJPanel {
 
         btnLetsTrim.setEnabled(false);
 
-        javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
-        jPanel6.setLayout(jPanel6Layout);
-
-        jPanel6Layout.setHorizontalGroup(
-                jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addGroup(jPanel6Layout.createSequentialGroup()
-                                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                        .addGroup(jPanel6Layout.createSequentialGroup()
-                                                .addGap(50, 50, 50)
-                                                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
-                                                        .addComponent(progBar, javax.swing.GroupLayout.PREFERRED_SIZE, 700, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                                        .addComponent(scrollTxtDetails, javax.swing.GroupLayout.PREFERRED_SIZE, 600, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                                        .addGroup(jPanel6Layout.createSequentialGroup()))))));
-
-        jPanel6Layout.setVerticalGroup(
-                jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addGroup(jPanel6Layout.createSequentialGroup()
-                                .addGap(205, 205, 205)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(progBar, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(scrollTxtDetails, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addContainerGap())
-        );
-        add(jPanel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 1450, 950, 470));
+        jPanel6.add(progBar, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 215, 762, 30));
+        jPanel6.add(scrollTxtDetails, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 255, 762, 187));
+        jPanel6.setPreferredSize(new Dimension(FORM_WIDTH, 456));
+        revalidate();
+        repaint();
     }
 
     public void trimComponentReset() {
         jPanel6.remove(progBar);
         jPanel6.remove(scrollTxtDetails);
+        jPanel6.setPreferredSize(new Dimension(FORM_WIDTH, 216));
         jPanel6.revalidate();
         jPanel6.repaint();
     }
@@ -1748,7 +1643,7 @@ public class TrimPanel extends MyJPanel {
         return tmp.length();
     }
 
-    private void btnLetsTrimActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLetsTrimActionPerformed
+    private void btnLetsTrimActionPerformed(java.awt.event.ActionEvent evt) {
         try {
             if (!rdioSEMode.isSelected() && !rdioPEMode.isSelected()) {
                 JOptionPane.showMessageDialog(null, "Select trimming mode. Then let's trim.", "Warning", JOptionPane.OK_OPTION);
@@ -2004,11 +1899,11 @@ public class TrimPanel extends MyJPanel {
                                     String FileName = file.getName();
                                     SequenceFile sequenceFile = SequenceFactory.getSequenceFile(file);
                                     boolean shouldRun = true;
-                                    ResultsPanel rp = new ResultsPanel(sequenceFile, file, mainQueue, shouldRun, tabPane, starterPanel, bg, FileName, 0, QcRunner.defaultThreadCount());
+                                    ResultsPanel rp = new ResultsPanel(sequenceFile, file, mainQueue, shouldRun, tabPane, FileName, 0, QcRunner.defaultThreadCount());
                                     tabPane.addTab("Single-Mode QC Tab " + Single_ModeQC, rp);
                                     int tabIndex = tabPane.indexOfTab("Single-Mode QC Tab " + Single_ModeQC);
                                     tabPane.setSelectedIndex(tabIndex);
-                                    tabPane.setTabComponentAt(tabIndex, new TabComponents(tabPane, starterPanel, rp, mainQueue, bg));
+                                    tabPane.setTabComponentAt(tabIndex, new TabComponents(tabPane, rp, mainQueue));
                                     tabPane.setComponentAt(tabIndex, rp);
                                 } catch (SequenceFormatException | IOException ex) {
                                     Logger.getLogger(TrimPanel.class.getName()).log(Level.SEVERE, null, ex);
@@ -2029,10 +1924,10 @@ public class TrimPanel extends MyJPanel {
                                     SequenceFile sequenceFile;
                                     try {
                                         sequenceFile = SequenceFactory.getSequenceFile(file);
-                                        ResultsPanel rp = new ResultsPanel(sequenceFile, file, mainQueue, true, tabPane, starterPanel, bg, FileName, 0, QcRunner.defaultThreadCount());
+                                        ResultsPanel rp = new ResultsPanel(sequenceFile, file, mainQueue, true, tabPane, FileName, 0, QcRunner.defaultThreadCount());
                                         tabPane.addTab("Single-Mode QC Tab " + Single_ModeQC, rp);
                                         int tabIndex = tabPane.indexOfTab("Single-Mode QC Tab " + Single_ModeQC);
-                                        tabPane.setTabComponentAt(tabIndex, new TabComponents(tabPane, starterPanel, rp, mainQueue, bg));
+                                        tabPane.setTabComponentAt(tabIndex, new TabComponents(tabPane, rp, mainQueue));
                                         tabPane.setComponentAt(tabIndex, rp);
                                     } catch (SequenceFormatException | IOException ex) {
                                         Logger.getLogger(TrimPanel.class.getName()).log(Level.SEVERE, null, ex);
@@ -2054,24 +1949,24 @@ public class TrimPanel extends MyJPanel {
         } catch (IOException | NullPointerException ex) {
             java.util.logging.Logger.getLogger(TrimPanel.class.getName()).log(Level.SEVERE, null, ex);
         }
-    }//GEN-LAST:event_btnLetsTrimActionPerformed
+    }
 
-    private void btnCoreCalculationActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCoreCalculationActionPerformed
+    private void btnCoreCalculationActionPerformed(java.awt.event.ActionEvent evt) {
         int recommendedThreads = getRecommendedThreadCount();
         spnThreads.setModel(new javax.swing.SpinnerNumberModel(recommendedThreads, MIN_TRIM_THREADS, null, 1));
         spnThreads.setEnabled(true);
         lblSpecify.setEnabled(true);
-    }//GEN-LAST:event_btnCoreCalculationActionPerformed
+    }
 
-    private void spnMeanQualityOfEachWindowStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_spnMeanQualityOfEachWindowStateChanged
+    private void spnMeanQualityOfEachWindowStateChanged(javax.swing.event.ChangeEvent evt) {
         if ((float) spnMeanQualityOfEachWindow.getValue() >= 30) {
             lblWarnSlidingWindow.setText("High values can throw away all reads.");
         } else {
             lblWarnSlidingWindow.setText("");
         }
-    }//GEN-LAST:event_spnMeanQualityOfEachWindowStateChanged
+    }
 
-    private void chk3364StateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_chk3364StateChanged
+    private void chk3364StateChanged(javax.swing.event.ChangeEvent evt) {
         if (chk3364.isSelected()) {
             rdioPhred33.setEnabled(true);
             rdioPhred64.setEnabled(true);
@@ -2081,9 +1976,9 @@ public class TrimPanel extends MyJPanel {
             rdioPhred64.setEnabled(false);
             lblConvertQualities.setEnabled(false);
         }
-    }//GEN-LAST:event_chk3364StateChanged
+    }
 
-    private void spnSeedMismatchAdaptersStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_spnSeedMismatchAdaptersStateChanged
+    private void spnSeedMismatchAdaptersStateChanged(javax.swing.event.ChangeEvent evt) {
         if ((int) spnSeedMismatchAdapters.getValue() <= 1) {
             lblWarnsSeedMismatches.setText("Very Stringent!");
         } else if ((int) spnSeedMismatchAdapters.getValue() >= 6) {
@@ -2091,61 +1986,61 @@ public class TrimPanel extends MyJPanel {
         } else {
             lblWarnsSeedMismatches.setText("");
         }
-    }//GEN-LAST:event_spnSeedMismatchAdaptersStateChanged
+    }
 
-    private void spnMeanQualStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_spnMeanQualStateChanged
+    private void spnMeanQualStateChanged(javax.swing.event.ChangeEvent evt) {
         if ((int) spnMeanQual.getValue() >= 30) {
             lblWarnEachReadMeanQual.setText("High values can throw away all reads.");
         } else {
             lblWarnEachReadMeanQual.setText("");
-        }    }//GEN-LAST:event_spnMeanQualStateChanged
+        }    }
 
-    private void spnMaxLenStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_spnMaxLenStateChanged
+    private void spnMaxLenStateChanged(javax.swing.event.ChangeEvent evt) {
         if ((int) spnMaxLen.getValue() <= 40) {
             lblWarnMaxLen.setText("Low values can throw away all reads.");
         } else {
             lblWarnMaxLen.setText("");
         }
-     }//GEN-LAST:event_spnMaxLenStateChanged
+     }
 
-    private void spnMinLenStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_spnMinLenStateChanged
+    private void spnMinLenStateChanged(javax.swing.event.ChangeEvent evt) {
         if ((int) spnMinLen.getValue() >= 25) {
             lblWarnMinLen.setText("High values can throw away all reads.");
         } else if ((int) spnMinLen.getValue() <= 15) {
             lblWarnMinLen.setText("<html>Low values can increase multi-mapped reads rate in downstream analysis.</html>");
         } else {
             lblWarnMinLen.setText("");
-        }    }//GEN-LAST:event_spnMinLenStateChanged
+        }    }
 
-    private void spnHeadCropStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_spnHeadCropStateChanged
+    private void spnHeadCropStateChanged(javax.swing.event.ChangeEvent evt) {
         if ((int) spnHeadCrop.getValue() >= 30) {
             lblWarnHeadCrop.setText("High values can throw away all reads.");
         } else {
             lblWarnHeadCrop.setText("");
-        }    }//GEN-LAST:event_spnHeadCropStateChanged
+        }    }
 
-    private void spnEndCropStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_spnEndCropStateChanged
+    private void spnEndCropStateChanged(javax.swing.event.ChangeEvent evt) {
         if ((int) spnEndCrop.getValue() >= 30) {
             lblWarnEndCrop.setText("<html>High values can throw away all reads.</html>");
         } else {
             lblWarnEndCrop.setText("");
-        }    }//GEN-LAST:event_spnEndCropStateChanged
+        }    }
 
-    private void spnLeadingStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_spnLeadingStateChanged
+    private void spnLeadingStateChanged(javax.swing.event.ChangeEvent evt) {
         if ((int) spnLeading.getValue() >= 35) {
             lblWarnLeading.setText("High values can throw away all reads.");
         } else {
             lblWarnLeading.setText("");
-        }    }//GEN-LAST:event_spnLeadingStateChanged
+        }    }
 
-    private void spnTrailingStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_spnTrailingStateChanged
+    private void spnTrailingStateChanged(javax.swing.event.ChangeEvent evt) {
         if ((int) spnTrailing.getValue() >= 35) {
             lblWarnTrailing.setText("High values can throw away all reads.");
         } else {
             lblWarnTrailing.setText("");
-        }    }//GEN-LAST:event_spnTrailingStateChanged
+        }    }
 
-    private void chkAdaptiveStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_chkAdaptiveStateChanged
+    private void chkAdaptiveStateChanged(javax.swing.event.ChangeEvent evt) {
         if (chkAdaptive.isSelected()) {
             lblTargetLength.setEnabled(true);
             lblStrictness.setEnabled(true);
@@ -2160,22 +2055,22 @@ public class TrimPanel extends MyJPanel {
             spnTargetLength.setEnabled(false);
             spnStrictness.setEnabled(false);
         }
-    }//GEN-LAST:event_chkAdaptiveStateChanged
+    }
 
-    private void spnStrictnessStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_spnStrictnessStateChanged
+    private void spnStrictnessStateChanged(javax.swing.event.ChangeEvent evt) {
         if ((float) spnStrictness.getValue() <= 0.3) {
             lblWarnStrictness.setText("Lenient Error Correction! Favour to have long reads.");
         } else if ((float) spnStrictness.getValue() >= 0.7) {
             lblWarnStrictness.setText("Stringent Error Correction! Favour to have correct reads.");
         } else {
             lblWarnStrictness.setText("");
-        }    }//GEN-LAST:event_spnStrictnessStateChanged
+        }    }
 
-    private void spnTargetLengthStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_spnTargetLengthStateChanged
+    private void spnTargetLengthStateChanged(javax.swing.event.ChangeEvent evt) {
         lblWarnTargetLen.setText("<html>Attention: Shorter reads than the value you set will<br/>hardly punished for their errors.</html>");
-    }//GEN-LAST:event_spnTargetLengthStateChanged
+    }
 
-    private void btnStopActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnStopActionPerformed
+    private void btnStopActionPerformed(java.awt.event.ActionEvent evt) {
         int dialogResult = JOptionPane.showConfirmDialog(null, "Do you want to stop trimming?", "Stop?", JOptionPane.YES_NO_OPTION);
         if (dialogResult == JOptionPane.NO_OPTION || dialogResult == JOptionPane.CLOSED_OPTION) {
             return;
@@ -2187,9 +2082,9 @@ public class TrimPanel extends MyJPanel {
         } catch (InterruptedException | RuntimeException ex) {
             Logger.getLogger(TrimPanel.class.getName()).log(Level.SEVERE, null, ex);
         }
-    }//GEN-LAST:event_btnStopActionPerformed
+    }
 
-    private void spnEndRepeatStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_spnEndRepeatStateChanged
+    private void spnEndRepeatStateChanged(javax.swing.event.ChangeEvent evt) {
         if ((int) spnEndRepeat.getValue() >= 10) {
             lblWarnBaseRepeats.setText("Repeat Conservative");
         } else if ((int) spnEndRepeat.getValue() <= 4) {
@@ -2197,9 +2092,9 @@ public class TrimPanel extends MyJPanel {
         } else {
             lblWarnBaseRepeats.setText("");
         }
-    }//GEN-LAST:event_spnEndRepeatStateChanged
+    }
 
-    private void chkEndRepeatStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_chkEndRepeatStateChanged
+    private void chkEndRepeatStateChanged(javax.swing.event.ChangeEvent evt) {
         if (chkEndRepeat.isSelected()) {
             lblEndRepeat.setEnabled(true);
             spnEndRepeat.setEnabled(true);
@@ -2209,15 +2104,15 @@ public class TrimPanel extends MyJPanel {
             spnEndRepeat.setEnabled(false);
             lblWarnBaseRepeats.setText("");
         }
-    }//GEN-LAST:event_chkEndRepeatStateChanged
+    }
 
-    private void lblEndRepeatMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblEndRepeatMouseClicked
+    private void lblEndRepeatMouseClicked(java.awt.event.MouseEvent evt) {
         if (chkEndRepeat.isSelected()) {
             chkEndRepeat.setSelected(false);
         } else {
             chkEndRepeat.setSelected(true);
         }
-    }//GEN-LAST:event_lblEndRepeatMouseClicked
+    }
 
     public void deactivateTrimmomaticApproach() {
         lblTrimmomaticApproach.setEnabled(false);
@@ -2280,8 +2175,12 @@ public class TrimPanel extends MyJPanel {
         lblKeepBoth.setToolTipText(null);
     }
 
-    private void chkAdapterTrimStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_chkAdapterTrimStateChanged
-        if (chkAdapterTrim.isSelected()) {
+    private void updateAdapterControls() {
+        boolean enabled = chkAdapterTrim.isSelected();
+        pnlAdapterTrim.setPreferredSize(new Dimension(FORM_WIDTH, enabled ? 400 : ADAPTER_COLLAPSED_HEIGHT));
+        revalidate();
+        repaint();
+        if (enabled) {
             rdioAdapterSeqApproach.setEnabled(true);
             rdioTrimmomaticApproach.setEnabled(true);
 
@@ -2297,9 +2196,9 @@ public class TrimPanel extends MyJPanel {
             deactivateTrimmomaticApproach();
             deactivateAdapterSeqApproach();
         }
-    }//GEN-LAST:event_chkAdapterTrimStateChanged
+    }
 
-    private void spnGEndRepeatsStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_spnGEndRepeatsStateChanged
+    private void spnGEndRepeatsStateChanged(javax.swing.event.ChangeEvent evt) {
         if ((int) spnGEndRepeats.getValue() >= 10) {
             lblWarnGEndRepeats.setText("'G' Repeats Conservative");
         } else if ((int) spnGEndRepeats.getValue() <= 4) {
@@ -2307,17 +2206,17 @@ public class TrimPanel extends MyJPanel {
         } else {
             lblWarnGEndRepeats.setText("");
         }
-    }//GEN-LAST:event_spnGEndRepeatsStateChanged
+    }
 
-    private void lblGEndRepeatMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblGEndRepeatMouseClicked
+    private void lblGEndRepeatMouseClicked(java.awt.event.MouseEvent evt) {
         if (chkGEndRepeat.isSelected()) {
             chkGEndRepeat.setSelected(false);
         } else {
             chkGEndRepeat.setSelected(true);
         }
-    }//GEN-LAST:event_lblGEndRepeatMouseClicked
+    }
 
-    private void chkGEndRepeatStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_chkGEndRepeatStateChanged
+    private void chkGEndRepeatStateChanged(javax.swing.event.ChangeEvent evt) {
         if (chkGEndRepeat.isSelected()) {
             lblGEndRepeat.setEnabled(true);
             spnGEndRepeats.setEnabled(true);
@@ -2327,7 +2226,7 @@ public class TrimPanel extends MyJPanel {
             spnGEndRepeats.setEnabled(false);
             lblWarnGEndRepeats.setText("");
         }
-    }//GEN-LAST:event_chkGEndRepeatStateChanged
+    }
 
     public void activateAdapterSeqApproach() {
         if (rdioPEMode.isSelected()) {
@@ -2353,23 +2252,23 @@ public class TrimPanel extends MyJPanel {
         txtAdapterSeq.setEnabled(false);
     }
 
-    private void rdioAdapterSeqApproachItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_rdioAdapterSeqApproachItemStateChanged
+    private void rdioAdapterSeqApproachItemStateChanged(java.awt.event.ItemEvent evt) {
         if (rdioAdapterSeqApproach.isSelected()) {
             activateAdapterSeqApproach();
         } else {
             deactivateAdapterSeqApproach();
         }
-    }//GEN-LAST:event_rdioAdapterSeqApproachItemStateChanged
+    }
 
-    private void rdioTrimmomaticApproachItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_rdioTrimmomaticApproachItemStateChanged
+    private void rdioTrimmomaticApproachItemStateChanged(java.awt.event.ItemEvent evt) {
         if (rdioTrimmomaticApproach.isSelected()) {
             activateTrimmomaticApproach();
         } else {
             deactivateTrimmomaticApproach();
         }
-    }//GEN-LAST:event_rdioTrimmomaticApproachItemStateChanged
+    }
 
-    private void txtAdapterSeqCaretUpdate(javax.swing.event.CaretEvent evt) {//GEN-FIRST:event_txtAdapterSeqCaretUpdate
+    private void txtAdapterSeqCaretUpdate(javax.swing.event.CaretEvent evt) {
         String Adapter = txtAdapterSeq.getText();
         if (txtAdapterSeq.getText().trim().length() > 0 && !Pattern.matches("([ATCGatcg]+)", Adapter)) {
             lblWarnAdapterSeq.setText("Adapter sequence should contain only A, T, C or G.");
@@ -2378,36 +2277,17 @@ public class TrimPanel extends MyJPanel {
         } else {
             lblWarnAdapterSeq.setText("");
         }
-    }//GEN-LAST:event_txtAdapterSeqCaretUpdate
+    }
 
-    private void lblAdapterParameterMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblAdapterParameterMouseClicked
-        if (!chkAdapterTrim.isSelected()) {
-            chkAdapterTrim.setSelected(true);
-            rdioAdapterSeqApproach.setEnabled(true);
-            rdioTrimmomaticApproach.setEnabled(true);
-            if (rdioTrimmomaticApproach.isSelected()) {
-                activateTrimmomaticApproach();
-            } else if (rdioAdapterSeqApproach.isSelected()) {
-                activateAdapterSeqApproach();
-            }
-        } else {
-            chkAdapterTrim.setSelected(false);
-            rdioAdapterSeqApproach.setEnabled(false);
-            rdioTrimmomaticApproach.setEnabled(false);
-            deactivateTrimmomaticApproach();
-            deactivateAdapterSeqApproach();
-        }
-    }//GEN-LAST:event_lblAdapterParameterMouseClicked
-
-    private void lblMaxGCcontentMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblMaxGCcontentMouseClicked
+    private void lblMaxGCcontentMouseClicked(java.awt.event.MouseEvent evt) {
         if (chkMaxGC.isSelected()) {
             chkMaxGC.setSelected(false);
         } else {
             chkMaxGC.setSelected(true);
         }
-    }//GEN-LAST:event_lblMaxGCcontentMouseClicked
+    }
 
-    private void chkMaxGCStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_chkMaxGCStateChanged
+    private void chkMaxGCStateChanged(javax.swing.event.ChangeEvent evt) {
         if (chkMaxGC.isSelected()) {
             lblMaxGCcontent.setEnabled(true);
             spnMaxGC.setEnabled(true);
@@ -2417,25 +2297,25 @@ public class TrimPanel extends MyJPanel {
             lblMaxGCcontent.setEnabled(false);
             spnMaxGC.setEnabled(false);
         }
-    }//GEN-LAST:event_chkMaxGCStateChanged
+    }
 
-    private void spnMaxGCStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_spnMaxGCStateChanged
+    private void spnMaxGCStateChanged(javax.swing.event.ChangeEvent evt) {
         if ((int) spnMaxGC.getValue() <= 48) {
             lblWarnMaxGC.setText("Low values can throw away all reads.");
         } else {
             lblWarnMaxGC.setText("");
         }
-     }//GEN-LAST:event_spnMaxGCStateChanged
+     }
 
-    private void lblMinGCcontentMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblMinGCcontentMouseClicked
+    private void lblMinGCcontentMouseClicked(java.awt.event.MouseEvent evt) {
         if (chkMinGC.isSelected()) {
             chkMinGC.setSelected(false);
         } else {
             chkMinGC.setSelected(true);
         }
-    }//GEN-LAST:event_lblMinGCcontentMouseClicked
+    }
 
-    private void chkMinGCStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_chkMinGCStateChanged
+    private void chkMinGCStateChanged(javax.swing.event.ChangeEvent evt) {
         if (chkMinGC.isSelected()) {
             lblMinGCcontent.setEnabled(true);
             spnMinGC.setEnabled(true);
@@ -2445,40 +2325,40 @@ public class TrimPanel extends MyJPanel {
             lblMinGCcontent.setEnabled(false);
             spnMinGC.setEnabled(false);
         }
-    }//GEN-LAST:event_chkMinGCStateChanged
+    }
 
-    private void spnMinGCStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_spnMinGCStateChanged
+    private void spnMinGCStateChanged(javax.swing.event.ChangeEvent evt) {
         if ((int) spnMinGC.getValue() >= 52) {
             lblWarnMinGC.setText("High values can throw away all reads.");
         } else {
             lblWarnMinGC.setText("");
-        }    }//GEN-LAST:event_spnMinGCStateChanged
+        }    }
 
-    private void lblConvertQualitiesMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblConvertQualitiesMouseClicked
+    private void lblConvertQualitiesMouseClicked(java.awt.event.MouseEvent evt) {
         if (chk3364.isSelected()) {
             chk3364.setSelected(false);
         } else {
             chk3364.setSelected(true);
         }
-    }//GEN-LAST:event_lblConvertQualitiesMouseClicked
+    }
 
-    private void lblStrictnessMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblStrictnessMouseClicked
+    private void lblStrictnessMouseClicked(java.awt.event.MouseEvent evt) {
         if (chkAdaptive.isSelected()) {
             chkAdaptive.setSelected(false);
         } else {
             chkAdaptive.setSelected(true);
         }
-    }//GEN-LAST:event_lblStrictnessMouseClicked
+    }
 
-    private void lblTargetLengthMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblTargetLengthMouseClicked
+    private void lblTargetLengthMouseClicked(java.awt.event.MouseEvent evt) {
         if (chkAdaptive.isSelected()) {
             chkAdaptive.setSelected(false);
         } else {
             chkAdaptive.setSelected(true);
         }
-    }//GEN-LAST:event_lblTargetLengthMouseClicked
+    }
 
-    private void lblSimpleTrimOptionsMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblSimpleTrimOptionsMouseClicked
+    private void lblSimpleTrimOptionsMouseClicked(java.awt.event.MouseEvent evt) {
         if (!endOptionsFlag) {
             chkHeadCrop.setSelected(true);
             chkEndCrop.setSelected(true);
@@ -2512,17 +2392,9 @@ public class TrimPanel extends MyJPanel {
             chk3364.setSelected(false);
             endOptionsFlag = false;
         }
-    }//GEN-LAST:event_lblSimpleTrimOptionsMouseClicked
+    }
 
-    private void lblAdapterParameterMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblAdapterParameterMouseEntered
-        lblAdapterParameter.setBorder(new BevelBorder(BevelBorder.RAISED));
-    }//GEN-LAST:event_lblAdapterParameterMouseEntered
-
-    private void lblAdapterParameterMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblAdapterParameterMouseExited
-        lblAdapterParameter.setBorder(new EmptyBorder(1, 1, 1, 1));
-    }//GEN-LAST:event_lblAdapterParameterMouseExited
-
-    private void lblAdapterSeqMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblAdapterSeqMouseClicked
+    private void lblAdapterSeqMouseClicked(java.awt.event.MouseEvent evt) {
         if (chkAdapterTrim.isSelected()) {
             if (rdioAdapterSeqApproach.isSelected()) {
                 rdioAdapterSeqApproach.setSelected(false);
@@ -2530,9 +2402,9 @@ public class TrimPanel extends MyJPanel {
                 rdioAdapterSeqApproach.setSelected(true);
             }
         }
-    }//GEN-LAST:event_lblAdapterSeqMouseClicked
+    }
 
-    private void lblSelectAdapterMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblSelectAdapterMouseClicked
+    private void lblSelectAdapterMouseClicked(java.awt.event.MouseEvent evt) {
         if (chkAdapterTrim.isSelected()) {
             if (rdioTrimmomaticApproach.isSelected()) {
                 rdioTrimmomaticApproach.setSelected(false);
@@ -2540,9 +2412,9 @@ public class TrimPanel extends MyJPanel {
                 rdioTrimmomaticApproach.setSelected(true);
             }
         }
-    }//GEN-LAST:event_lblSelectAdapterMouseClicked
+    }
 
-    private void lblSeedMismatchMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblSeedMismatchMouseClicked
+    private void lblSeedMismatchMouseClicked(java.awt.event.MouseEvent evt) {
         if (chkAdapterTrim.isSelected()) {
             if (rdioTrimmomaticApproach.isSelected()) {
                 rdioTrimmomaticApproach.setSelected(false);
@@ -2550,18 +2422,18 @@ public class TrimPanel extends MyJPanel {
                 rdioTrimmomaticApproach.setSelected(true);
             }
         }
-    }//GEN-LAST:event_lblSeedMismatchMouseClicked
+    }
 
-    private void lblPalindromeLikelihoodMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblPalindromeLikelihoodMouseClicked
+    private void lblPalindromeLikelihoodMouseClicked(java.awt.event.MouseEvent evt) {
         if (chkAdapterTrim.isSelected()) {
             if (rdioTrimmomaticApproach.isSelected()) {
                 rdioTrimmomaticApproach.setSelected(false);
             } else {
                 rdioTrimmomaticApproach.setSelected(true);
             }
-        }    }//GEN-LAST:event_lblPalindromeLikelihoodMouseClicked
+        }    }
 
-    private void lblSequenceLikelihoodMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblSequenceLikelihoodMouseClicked
+    private void lblSequenceLikelihoodMouseClicked(java.awt.event.MouseEvent evt) {
         if (chkAdapterTrim.isSelected()) {
             if (rdioTrimmomaticApproach.isSelected()) {
                 rdioTrimmomaticApproach.setSelected(false);
@@ -2569,9 +2441,9 @@ public class TrimPanel extends MyJPanel {
                 rdioTrimmomaticApproach.setSelected(true);
             }
         }
-    }//GEN-LAST:event_lblSequenceLikelihoodMouseClicked
+    }
 
-    private void lblMinPrefixMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblMinPrefixMouseClicked
+    private void lblMinPrefixMouseClicked(java.awt.event.MouseEvent evt) {
         if (chkAdapterTrim.isSelected()) {
             if (rdioTrimmomaticApproach.isSelected()) {
                 if (chkMinAdapterLen.isSelected()) {
@@ -2583,92 +2455,92 @@ public class TrimPanel extends MyJPanel {
                 rdioTrimmomaticApproach.setSelected(true);
             }
         }
-    }//GEN-LAST:event_lblMinPrefixMouseClicked
+    }
 
-    private void lblKeepBothMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblKeepBothMouseClicked
+    private void lblKeepBothMouseClicked(java.awt.event.MouseEvent evt) {
 
-    }//GEN-LAST:event_lblKeepBothMouseClicked
+    }
 
-    private void lblSimpleTrimOptionsMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblSimpleTrimOptionsMouseEntered
+    private void lblSimpleTrimOptionsMouseEntered(java.awt.event.MouseEvent evt) {
         lblSimpleTrimOptions.setBorder(new BevelBorder(BevelBorder.RAISED));
-    }//GEN-LAST:event_lblSimpleTrimOptionsMouseEntered
+    }
 
-    private void lblSimpleTrimOptionsMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblSimpleTrimOptionsMouseExited
+    private void lblSimpleTrimOptionsMouseExited(java.awt.event.MouseEvent evt) {
         lblSimpleTrimOptions.setBorder(new EmptyBorder(1, 1, 1, 1));
-    }//GEN-LAST:event_lblSimpleTrimOptionsMouseExited
+    }
 
-    private void rdioSEModeMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_rdioSEModeMouseEntered
+    private void rdioSEModeMouseEntered(java.awt.event.MouseEvent evt) {
         rdioSEMode.setBorder(new BevelBorder(BevelBorder.RAISED));
-    }//GEN-LAST:event_rdioSEModeMouseEntered
+    }
 
-    private void rdioSEModeMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_rdioSEModeMouseExited
+    private void rdioSEModeMouseExited(java.awt.event.MouseEvent evt) {
         rdioSEMode.setBorder(new EmptyBorder(1, 1, 1, 1));
-    }//GEN-LAST:event_rdioSEModeMouseExited
+    }
 
-    private void rdioPEModeMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_rdioPEModeMouseEntered
+    private void rdioPEModeMouseEntered(java.awt.event.MouseEvent evt) {
         rdioPEMode.setBorder(new BevelBorder(BevelBorder.RAISED));
-    }//GEN-LAST:event_rdioPEModeMouseEntered
+    }
 
-    private void rdioPEModeMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_rdioPEModeMouseExited
+    private void rdioPEModeMouseExited(java.awt.event.MouseEvent evt) {
         rdioPEMode.setBorder(new EmptyBorder(1, 1, 1, 1));
-    }//GEN-LAST:event_rdioPEModeMouseExited
+    }
 
-    private void lblMeanQualEachWindowMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblMeanQualEachWindowMouseClicked
+    private void lblMeanQualEachWindowMouseClicked(java.awt.event.MouseEvent evt) {
         if (chkSlidingWindow.isSelected()) {
             chkSlidingWindow.setSelected(false);
         } else {
             chkSlidingWindow.setSelected(true);
         }
-    }//GEN-LAST:event_lblMeanQualEachWindowMouseClicked
+    }
 
-    private void lblEachWindowMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblEachWindowMouseClicked
+    private void lblEachWindowMouseClicked(java.awt.event.MouseEvent evt) {
         if (chkSlidingWindow.isSelected()) {
             chkSlidingWindow.setSelected(false);
         } else {
             chkSlidingWindow.setSelected(true);
-        }    }//GEN-LAST:event_lblEachWindowMouseClicked
+        }    }
 
-    private void lblQualitySlidingWindowsMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblQualitySlidingWindowsMouseClicked
+    private void lblQualitySlidingWindowsMouseClicked(java.awt.event.MouseEvent evt) {
         if (chkSlidingWindow.isSelected()) {
             chkSlidingWindow.setSelected(false);
         } else {
             chkSlidingWindow.setSelected(true);
         }
-    }//GEN-LAST:event_lblQualitySlidingWindowsMouseClicked
+    }
 
-    private void lblAdaptiveErrorCorrectorMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblAdaptiveErrorCorrectorMouseClicked
+    private void lblAdaptiveErrorCorrectorMouseClicked(java.awt.event.MouseEvent evt) {
         if (chkAdaptive.isSelected()) {
             chkAdaptive.setSelected(false);
         } else {
             chkAdaptive.setSelected(true);
         }
-    }//GEN-LAST:event_lblAdaptiveErrorCorrectorMouseClicked
+    }
 
-    private void lblQualitySlidingWindowsMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblQualitySlidingWindowsMouseEntered
+    private void lblQualitySlidingWindowsMouseEntered(java.awt.event.MouseEvent evt) {
         lblQualitySlidingWindows.setBorder(new BevelBorder(BevelBorder.RAISED));
-    }//GEN-LAST:event_lblQualitySlidingWindowsMouseEntered
+    }
 
-    private void lblQualitySlidingWindowsMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblQualitySlidingWindowsMouseExited
+    private void lblQualitySlidingWindowsMouseExited(java.awt.event.MouseEvent evt) {
         lblQualitySlidingWindows.setBorder(new EmptyBorder(1, 1, 1, 1));
-    }//GEN-LAST:event_lblQualitySlidingWindowsMouseExited
+    }
 
-    private void lblAdaptiveErrorCorrectorMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblAdaptiveErrorCorrectorMouseEntered
+    private void lblAdaptiveErrorCorrectorMouseEntered(java.awt.event.MouseEvent evt) {
         lblAdaptiveErrorCorrector.setBorder(new BevelBorder(BevelBorder.RAISED));
-    }//GEN-LAST:event_lblAdaptiveErrorCorrectorMouseEntered
+    }
 
-    private void lblAdaptiveErrorCorrectorMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblAdaptiveErrorCorrectorMouseExited
+    private void lblAdaptiveErrorCorrectorMouseExited(java.awt.event.MouseEvent evt) {
         lblAdaptiveErrorCorrector.setBorder(new EmptyBorder(1, 1, 1, 1));
-    }//GEN-LAST:event_lblAdaptiveErrorCorrectorMouseExited
+    }
 
-    private void lblEndTrimMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblEndTrimMouseEntered
+    private void lblEndTrimMouseEntered(java.awt.event.MouseEvent evt) {
         lblEndTrim.setBorder(new BevelBorder(BevelBorder.RAISED));
-    }//GEN-LAST:event_lblEndTrimMouseEntered
+    }
 
-    private void lblEndTrimMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblEndTrimMouseExited
+    private void lblEndTrimMouseExited(java.awt.event.MouseEvent evt) {
         lblEndTrim.setBorder(new EmptyBorder(1, 1, 1, 1));
-    }//GEN-LAST:event_lblEndTrimMouseExited
+    }
 
-    private void lblEndTrimMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblEndTrimMouseClicked
+    private void lblEndTrimMouseClicked(java.awt.event.MouseEvent evt) {
         if (!endOptionsFlag) {
             chkMaxLen.setSelected(true);
             chkMinLen.setSelected(true);
@@ -2686,15 +2558,15 @@ public class TrimPanel extends MyJPanel {
             chk3364.setSelected(false);
             endOptionsFlag = false;
         }
-    }//GEN-LAST:event_lblEndTrimMouseClicked
+    }
 
-    private void menuCopyActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuCopyActionPerformed
+    private void menuCopyActionPerformed(java.awt.event.ActionEvent evt) {
         StringSelection stringSelection = new StringSelection(txtAdapterSeq.getSelectedText());
         Clipboard clipboard = Toolkit.getDefaultToolkit().getSystemClipboard();
         clipboard.setContents(stringSelection, null);
-    }//GEN-LAST:event_menuCopyActionPerformed
+    }
 
-    private void txtAdapterSeqMouseReleased(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtAdapterSeqMouseReleased
+    private void txtAdapterSeqMouseReleased(java.awt.event.MouseEvent evt) {
         if (evt.isPopupTrigger() || SwingUtilities.isRightMouseButton(evt)) {
             if (chkAdapterTrim.isSelected() && rdioAdapterSeqApproach.isSelected()) {
                 if (txtAdapterSeq.getSelectedText() != null) {
@@ -2705,9 +2577,9 @@ public class TrimPanel extends MyJPanel {
                 popupAdapterSeq.show(this.txtAdapterSeq, evt.getX(), evt.getY());
             }
         }
-    }//GEN-LAST:event_txtAdapterSeqMouseReleased
+    }
 
-    private void menuPasteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuPasteActionPerformed
+    private void menuPasteActionPerformed(java.awt.event.ActionEvent evt) {
         String ret = "";
         Clipboard sysClip = Toolkit.getDefaultToolkit().getSystemClipboard();
         Transferable clipTf = sysClip.getContents(null);
@@ -2721,9 +2593,9 @@ public class TrimPanel extends MyJPanel {
                 }
             }
         }
-     }//GEN-LAST:event_menuPasteActionPerformed
+     }
 
-    private void lblAdapterSeq1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblAdapterSeq1MouseClicked
+    private void lblAdapterSeq1MouseClicked(java.awt.event.MouseEvent evt) {
         if (chkAdapterTrim.isSelected()) {
             if (rdioAdapterSeqApproach.isSelected()) {
                 rdioAdapterSeqApproach.setSelected(false);
@@ -2731,9 +2603,9 @@ public class TrimPanel extends MyJPanel {
                 rdioAdapterSeqApproach.setSelected(true);
             }
         }
-    }//GEN-LAST:event_lblAdapterSeq1MouseClicked
+    }
 
-    private void lblTrimmomaticApproachMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblTrimmomaticApproachMouseClicked
+    private void lblTrimmomaticApproachMouseClicked(java.awt.event.MouseEvent evt) {
         if (chkAdapterTrim.isSelected()) {
             if (rdioTrimmomaticApproach.isSelected()) {
                 rdioTrimmomaticApproach.setSelected(false);
@@ -2741,9 +2613,9 @@ public class TrimPanel extends MyJPanel {
                 rdioTrimmomaticApproach.setSelected(true);
             }
         }
-    }//GEN-LAST:event_lblTrimmomaticApproachMouseClicked
+    }
 
-    private void chkMinAdapterLenStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_chkMinAdapterLenStateChanged
+    private void chkMinAdapterLenStateChanged(javax.swing.event.ChangeEvent evt) {
         if (chkMinAdapterLen.isSelected()) {
             lblMinPrefix.setEnabled(true);
             spnMinprefix.setEnabled(true);
@@ -2753,9 +2625,9 @@ public class TrimPanel extends MyJPanel {
             spnMinprefix.setEnabled(false);
             lblWarnsMinAdapterLen.setText("");
         }
-    }//GEN-LAST:event_chkMinAdapterLenStateChanged
+    }
 
-    private void spnPalindromeLikelihoodStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_spnPalindromeLikelihoodStateChanged
+    private void spnPalindromeLikelihoodStateChanged(javax.swing.event.ChangeEvent evt) {
         if (rdioPEMode.isSelected() && (int) spnPalindromeLikelihood.getValue() <= 15) {
             lblWarnsPalindromeLikelihood.setText("Can cause over-trimming!");
         } else if (rdioPEMode.isSelected() && (int) spnPalindromeLikelihood.getValue() >= 31) {
@@ -2763,9 +2635,9 @@ public class TrimPanel extends MyJPanel {
         } else {
             lblWarnsPalindromeLikelihood.setText("");
         }
-    }//GEN-LAST:event_spnPalindromeLikelihoodStateChanged
+    }
 
-    private void spnSequenceLikelihoodStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_spnSequenceLikelihoodStateChanged
+    private void spnSequenceLikelihoodStateChanged(javax.swing.event.ChangeEvent evt) {
         if ((int) spnSequenceLikelihood.getValue() <= 6) {
             lblWarnsSimpleLikelihood.setText("Can cause over-trimming!");
         } else if ((int) spnSequenceLikelihood.getValue() >= 15) {
@@ -2773,9 +2645,9 @@ public class TrimPanel extends MyJPanel {
         } else {
             lblWarnsSimpleLikelihood.setText("");
         }
-    }//GEN-LAST:event_spnSequenceLikelihoodStateChanged
+    }
 
-    private void spnMinprefixStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_spnMinprefixStateChanged
+    private void spnMinprefixStateChanged(javax.swing.event.ChangeEvent evt) {
         if (chkMinAdapterLen.isSelected() && rdioPEMode.isSelected() && (int) spnMinprefix.getValue() <= 3) {
             lblWarnsMinAdapterLen.setText("Sensitive adapter detection!");
         } else if (chkMinAdapterLen.isSelected() && rdioPEMode.isSelected() && (int) spnMinprefix.getValue() >= 9) {
@@ -2783,7 +2655,7 @@ public class TrimPanel extends MyJPanel {
         } else {
             lblWarnsMinAdapterLen.setText("");
         }
-    }//GEN-LAST:event_spnMinprefixStateChanged
+    }
 
     public boolean isPE() {
         return rdioPEMode.isSelected();
@@ -3150,7 +3022,6 @@ public class TrimPanel extends MyJPanel {
     private javax.swing.JTextField txtImportFile2;
     private javax.swing.JLabel lblImportFile2;
     private javax.swing.JButton btnImportFile2;
-    // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCoreCalculation;
     private javax.swing.ButtonGroup btnGroupAdapters;
     private javax.swing.ButtonGroup btnGroupConvertEncoding;
@@ -3185,7 +3056,6 @@ public class TrimPanel extends MyJPanel {
     private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanel5;
     private javax.swing.JPanel jPanel6;
-    private javax.swing.JLabel lblAdapterParameter;
     private javax.swing.JLabel lblAdapterSeq;
     private javax.swing.JLabel lblAdapterSeq1;
     private javax.swing.JLabel lblAdaptiveErrorCorrector;
@@ -3273,5 +3143,4 @@ public class TrimPanel extends MyJPanel {
     private javax.swing.JSpinner spnTrailing;
     private javax.swing.JTextField txtAdapterSeq;
     private javax.swing.JTextField txtSaveTo;
-    // End of variables declaration//GEN-END:variables
 }

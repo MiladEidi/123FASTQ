@@ -1,0 +1,18 @@
+<html><body>
+<h1>Single-cell RNA-seq</h1>
+<p>Count one 10x Chromium 3′ Gene Expression library at a time with STARsolo. Supported chemistries are v2, v3, and v3.1.</p>
+
+<h2>Add reads and a reference</h2>
+<ol>
+  <li>Choose <b>Add FASTQ pair</b> and select the raw, demultiplexed R1 (cell barcode and UMI) and its matching R2 (cDNA). Add each lane or chunk of the same library as a separate pair. Process separate libraries in separate runs.</li>
+  <li>Choose a <b>Genome FASTA</b> and exon-annotated <b>Annotation GTF</b> from the same reference release. Select the library’s <b>Chemistry</b> and matching <b>Barcode whitelist</b>, which contains one sequence per line. FASTQs, reference files, and the whitelist can be plain text or gzip-compressed.</li>
+  <li>Choose an <b>Output directory</b> with room for staged inputs, the temporary genome index, and the matrices. Leave <b>STAR executable</b> blank to use the bundled STAR on Linux x86-64 or macOS, or STAR on your PATH elsewhere. Apple Silicon needs Rosetta 2 for the bundled build. You can also select your own STAR 2.7.11 or later 2.x executable.</li>
+</ol>
+
+<h2>Run the workflow</h2>
+<p>Enter the approximate number of <b>Expected cells</b>, your available <b>Threads</b>, and <b>Index RAM (GiB)</b> for the index build. Alignment also uses memory. <b>Include intronic reads</b> counts both exons and introns. Clear it for exon-only counts.</p>
+<p>Select <b>Validate and run</b> and follow the log. If barcode matches are low, check the R1 files, chemistry, and whitelist. <b>Cancel</b> stops an active run.</p>
+
+<h2>Find the matrices</h2>
+<p>Select <b>Open run folder</b>. Under <code>counts/</code>, <code>filtered_feature_bc_matrix/</code> contains the called cells and <code>raw_feature_bc_matrix/</code> contains unfiltered barcode counts. Each has a compressed Matrix Market file, features, and barcodes. Use the filtered directory with Scanpy or Seurat. If no cells are called, review <code>Summary.csv</code> and <code>STAR-Log.final.out</code> in the run folder.</p>
+</body></html>

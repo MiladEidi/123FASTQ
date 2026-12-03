@@ -1,0 +1,14 @@
+<html><body>
+<h1>SAM/BAM to FASTQ</h1>
+<p>Export reads with bases and quality scores from a single-end SAM or BAM alignment. The converter restores the original sequencing orientation for reverse-strand reads.</p>
+
+<h2>Convert an alignment file</h2>
+<ol>
+  <li>In <b>Input SAM or BAM</b>, select <b>Browse</b> and choose one file.</li>
+  <li>In <b>Output FASTQ</b>, choose a writable location and a name such as <code>reads.fastq</code>.</li>
+  <li>Select <b>Convert to FASTQ</b> and wait for the progress indicator to confirm completion. Use <b>Stop</b> to cancel an active conversion.</li>
+</ol>
+
+<h2>Check the output</h2>
+<p>Open the FASTQ in Single-file QC to review the exported reads. The desktop converter writes one FASTQ stream. For mapped-only export or control over secondary and supplementary alignments, use <code>sam-to-fastq --help</code> as shown in the Command line topic.</p>
+</body></html>

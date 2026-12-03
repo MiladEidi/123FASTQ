@@ -1,0 +1,21 @@
+<html><body>
+<h1>Read trimming</h1>
+<p>Use this workflow to remove unwanted bases or adapters and filter reads before downstream analysis.</p>
+
+<h2>Set up inputs</h2>
+<ol>
+  <li>Under <b>Read layout</b>, choose <b>Single-end</b> for one FASTQ or <b>Paired-end</b> for matching forward and reverse FASTQs in the same read order.</li>
+  <li>Browse for the input files. Keep <b>Quality encoding</b> on automatic detection, or choose Phred 33 or Phred 64 if you know the source encoding. Enable <b>Validate pair reads</b> to check identifiers in paired mode.</li>
+</ol>
+
+<h2>Choose operations</h2>
+<ul>
+  <li><b>Quality and end trimming</b> supports quality thresholds at either end, fixed cropping, a sliding quality window, and trimming of repeated bases at the 3′ end.</li>
+  <li><b>Adapters</b> enables clipping. Use <b>Sequence match</b> for a known adapter sequence or <b>Adapter file</b> for a preset matching the library and read layout. The adapter file option supports paired-end palindrome clipping.</li>
+  <li><b>Read filters and encoding</b> includes length, mean quality, and GC limits, plus output Phred conversion. The <b>Adaptive error correction</b> controls balance read length against quality.</li>
+</ul>
+
+<h2>Run and check the output</h2>
+<p>Use <b>Save to</b> to pick an output file in single-end mode or an output directory in paired-end mode. Set the thread count, choose <b>Make report sheet</b> to save a text summary, or choose <b>Delete comments</b> to clear FASTQ plus-line comments. Select <b>Run trimming</b>.</p>
+<p>Read the completion summary for the numbers of retained and dropped reads. Paired-end runs produce forward and reverse paired outputs and separate files for surviving reads whose mate was dropped. If too few reads survive, review your filters and run QC on the result.</p>
+</body></html>
