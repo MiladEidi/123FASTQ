@@ -7,23 +7,28 @@ import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Point;
+import java.awt.Rectangle;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.BorderFactory;
 import javax.swing.DefaultListCellRenderer;
+import javax.swing.ImageIcon;
 import javax.swing.JEditorPane;
 import javax.swing.JLabel;
 import javax.swing.JList;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.ListSelectionModel;
+import javax.swing.event.HyperlinkEvent;
 import javax.swing.text.BadLocationException;
-import javax.swing.text.Document;
+import javax.swing.text.html.HTMLDocument;
 import javax.swing.text.html.HTMLEditorKit;
 
 final class DocumentationPanel extends JPanel {
@@ -68,12 +73,19 @@ final class DocumentationPanel extends JPanel {
         article.setForeground(INK);
         article.setBackground(SURFACE);
         article.setBorder(BorderFactory.createEmptyBorder(18, 22, 18, 22));
+        article.addHyperlinkListener(event -> {
+            if (event.getEventType() == HyperlinkEvent.EventType.ACTIVATED && event.getURL() != null
+                    && event.getDescription().startsWith("screenshots/")) {
+                showScreenshot(event.getURL());
+            }
+        });
         html.getStyleSheet().addRule("h1 { font-size: 23pt; margin-top: 0; margin-bottom: 8px; }");
         html.getStyleSheet().addRule("h2 { font-size: 16pt; margin-top: 12px; margin-bottom: 4px; }");
         html.getStyleSheet().addRule("p { margin-top: 0; margin-bottom: 10px; }");
         html.getStyleSheet().addRule("ol, ul { margin-top: 5px; margin-bottom: 10px; margin-left: 24px; }");
         html.getStyleSheet().addRule("li { margin-bottom: 4px; }");
         html.getStyleSheet().addRule("code, pre { font-family: monospace; font-size: 13pt; }");
+        html.getStyleSheet().addRule("a { color: #08786E; }");
         reader.setBorder(BorderFactory.createLineBorder(LINE));
         reader.getViewport().setBackground(SURFACE);
 
@@ -120,11 +132,13 @@ final class DocumentationPanel extends JPanel {
     }
 
     private void showTopic(Topic topic) {
-        Document document = html.createDefaultDocument();
-        try (InputStream input = getClass().getResourceAsStream(topic.resource)) {
+        HTMLDocument document = (HTMLDocument) html.createDefaultDocument();
+        URL resource = getClass().getResource(topic.resource);
+        try (InputStream input = resource == null ? null : resource.openStream()) {
             if (input == null) {
                 throw new FileNotFoundException(topic.resource);
             }
+            document.setBase(resource);
             html.read(new InputStreamReader(input, StandardCharsets.UTF_8), document, 0);
             article.setDocument(document);
         } catch (IOException | BadLocationException ex) {
@@ -134,5 +148,17 @@ final class DocumentationPanel extends JPanel {
         article.getAccessibleContext().setAccessibleName(topic.title + " manual topic");
         article.setCaretPosition(0);
         reader.getViewport().setViewPosition(new Point());
+    }
+
+    private void showScreenshot(URL source) {
+        ImageIcon image = new ImageIcon(source);
+        JLabel snapshot = new JLabel(image);
+        snapshot.setHorizontalAlignment(JLabel.LEFT);
+        snapshot.setVerticalAlignment(JLabel.TOP);
+        JScrollPane preview = scroll(snapshot);
+        Rectangle screen = getGraphicsConfiguration().getBounds();
+        preview.setPreferredSize(new Dimension(Math.min(image.getIconWidth() + 16, screen.width - 80),
+                Math.min(image.getIconHeight() + 16, screen.height - 120)));
+        JOptionPane.showMessageDialog(this, preview, "123Fastq screenshot", JOptionPane.PLAIN_MESSAGE);
     }
 }

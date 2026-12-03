@@ -1,6 +1,7 @@
 <html><body>
 <h1>Read trimming</h1>
 <p>Use this workflow to remove unwanted bases or adapters and filter reads before downstream analysis.</p>
+<p><a href="screenshots/read-trimming.png"><img src="screenshots/read-trimming.png" width="410" alt="The paired-end Read trimming form with forward and reverse inputs and quality settings."><br>View full-size trimming setup</a></p>
 
 <h2>Set up inputs</h2>
 <ol>
@@ -16,6 +17,7 @@
 </ul>
 
 <h2>Run and check the output</h2>
+<p><a href="screenshots/trimming-output.png"><img src="screenshots/trimming-output.png" width="410" alt="The bottom of the Read trimming form with read filters, output location, thread count, and Run trimming button."><br>View full-size output controls</a></p>
 <p>Use <b>Save to</b> to pick an output file in single-end mode or an output directory in paired-end mode. Set the thread count, choose <b>Make report sheet</b> to save a text summary, or choose <b>Delete comments</b> to clear FASTQ plus-line comments. Select <b>Run trimming</b>.</p>
 <p>Read the completion summary for the numbers of retained and dropped reads. Paired-end runs produce forward and reverse paired outputs and separate files for surviving reads whose mate was dropped. If too few reads survive, review your filters and run QC on the result.</p>
 </body></html>
